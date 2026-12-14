@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "approvers": [
+    {
+      "kid": "sec_lead_01#2026-12",
+      "approver": "sec_lead_01",
+      "alg": "ML-DSA-65",
+      "public_key": "REPLACE_WITH_BASE64_ML_DSA_65_PUBLIC_KEY_1952_BYTES",
+      "allowed_tiers": ["T1", "T2"],
+      "allowed_zones": ["app", "data", "iam", "infra", "wallet", "ai", "net", "unmatched"]
+    },
+    {
+      "kid": "ops_lead_02#2026-12",
+      "approver": "ops_lead_02",
+      "alg": "Ed25519",
+      "public_key": "REPLACE_WITH_BASE64_ED25519_PUBLIC_KEY_32_BYTES",
+      "allowed_tiers": ["T1"],
+      "allowed_zones": ["app", "data", "net"]
+    }
+  ]
+}

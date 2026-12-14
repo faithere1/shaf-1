@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+*.key
+*.pem
+data/
+paper/fonts/
+
+# Private working records (kept locally, never published)
+PROGRESS.md
+PLAN.md
+rules.md
+progress/
+docs/openmetu_upload_note.md

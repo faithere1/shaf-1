@@ -1,0 +1,2982 @@
+{
+  "seed": 20261212,
+  "shadow_days": 30,
+  "approver_alg": "ML-DSA-65",
+  "testbed": {
+    "shadow_decisions": {
+      "PASS": 3878,
+      "HOLD": 1806,
+      "DROP": 326
+    },
+    "book_entries": [
+      {
+        "id": "bk_6f82281927479024",
+        "actor_class": "ops",
+        "move": "app:ci:deploy",
+        "c_prefix": [],
+        "r_require": [
+          "app:git:read",
+          "app:health:read"
+        ],
+        "support": {
+          "distinct_users": 8,
+          "distinct_days": 30
+        }
+      },
+      {
+        "id": "bk_8c37c9f3677b2520",
+        "actor_class": "ops",
+        "move": "data:prod_db:read",
+        "c_prefix": [],
+        "r_require": [
+          "app:git:read",
+          "app:health:read"
+        ],
+        "support": {
+          "distinct_users": 8,
+          "distinct_days": 30
+        }
+      },
+      {
+        "id": "bk_bc194e26d838076a",
+        "actor_class": "ops",
+        "move": "iam:users:list",
+        "c_prefix": [],
+        "r_require": [
+          "app:git:read",
+          "app:health:read"
+        ],
+        "support": {
+          "distinct_users": 3,
+          "distinct_days": 30
+        }
+      }
+    ],
+    "burst_observed": {
+      "svc_workload": {
+        "max_events_10s": 2,
+        "max_t1_t2_5s": 1
+      },
+      "ops": {
+        "max_events_10s": 3,
+        "max_t1_t2_5s": 2
+      },
+      "support": {
+        "max_events_10s": 2,
+        "max_t1_t2_5s": 2
+      },
+      "svc_deployer": {
+        "max_events_10s": 1,
+        "max_t1_t2_5s": 1
+      },
+      "svc_ai_assist": {
+        "max_events_10s": 1,
+        "max_t1_t2_5s": 0
+      }
+    },
+    "burst_profiles": {
+      "svc_workload": [
+        {
+          "window_ms": 10000,
+          "max_events": 6,
+          "tiers": [
+            "T0",
+            "T1",
+            "T2"
+          ]
+        },
+        {
+          "window_ms": 5000,
+          "max_events": 2,
+          "tiers": [
+            "T1",
+            "T2"
+          ]
+        }
+      ],
+      "ops": [
+        {
+          "window_ms": 10000,
+          "max_events": 6,
+          "tiers": [
+            "T0",
+            "T1",
+            "T2"
+          ]
+        },
+        {
+          "window_ms": 5000,
+          "max_events": 4,
+          "tiers": [
+            "T1",
+            "T2"
+          ]
+        }
+      ],
+      "support": [
+        {
+          "window_ms": 10000,
+          "max_events": 6,
+          "tiers": [
+            "T0",
+            "T1",
+            "T2"
+          ]
+        },
+        {
+          "window_ms": 5000,
+          "max_events": 4,
+          "tiers": [
+            "T1",
+            "T2"
+          ]
+        }
+      ],
+      "svc_deployer": [
+        {
+          "window_ms": 10000,
+          "max_events": 6,
+          "tiers": [
+            "T0",
+            "T1",
+            "T2"
+          ]
+        },
+        {
+          "window_ms": 5000,
+          "max_events": 2,
+          "tiers": [
+            "T1",
+            "T2"
+          ]
+        }
+      ],
+      "svc_ai_assist": [
+        {
+          "window_ms": 10000,
+          "max_events": 6,
+          "tiers": [
+            "T0",
+            "T1",
+            "T2"
+          ]
+        },
+        {
+          "window_ms": 5000,
+          "max_events": 2,
+          "tiers": [
+            "T1",
+            "T2"
+          ]
+        }
+      ]
+    }
+  },
+  "testbed_ai_booked": {
+    "book_entries": [
+      {
+        "id": "bk_c70c7a895e26c491",
+        "actor_class": "ops",
+        "move": "ai:remote_session:open",
+        "c_prefix": [],
+        "r_require": [
+          "app:git:read"
+        ],
+        "support": {
+          "distinct_users": 8,
+          "distinct_days": 29
+        }
+      },
+      {
+        "id": "bk_6f82281927479024",
+        "actor_class": "ops",
+        "move": "app:ci:deploy",
+        "c_prefix": [],
+        "r_require": [
+          "app:git:read",
+          "app:health:read"
+        ],
+        "support": {
+          "distinct_users": 8,
+          "distinct_days": 30
+        }
+      },
+      {
+        "id": "bk_8c37c9f3677b2520",
+        "actor_class": "ops",
+        "move": "data:prod_db:read",
+        "c_prefix": [],
+        "r_require": [
+          "app:git:read",
+          "app:health:read"
+        ],
+        "support": {
+          "distinct_users": 8,
+          "distinct_days": 30
+        }
+      },
+      {
+        "id": "bk_bc194e26d838076a",
+        "actor_class": "ops",
+        "move": "iam:users:list",
+        "c_prefix": [],
+        "r_require": [
+          "app:git:read",
+          "app:health:read"
+        ],
+        "support": {
+          "distinct_users": 3,
+          "distinct_days": 30
+        }
+      },
+      {
+        "id": "bk_1cc3441dfe88a5cd",
+        "actor_class": "svc_ai_assist",
+        "move": "ai:remote_session:open",
+        "c_prefix": [],
+        "r_require": [
+          "app:git:read"
+        ],
+        "support": {
+          "distinct_users": 8,
+          "distinct_days": 29
+        }
+      }
+    ]
+  },
+  "benign_week": {
+    "shaf1": {
+      "benign_requests": 1434,
+      "approval_requests": 178,
+      "denied": 0,
+      "actor_days": 140,
+      "approval_requests_t0": 0,
+      "approval_requests_t1": 23,
+      "approval_requests_t2": 155,
+      "approval_requests_per_actor_day": 1.271,
+      "flag_rate_pct": 12.413
+    },
+    "static_rbac": {
+      "benign_requests": 1434,
+      "approval_requests": 0,
+      "denied": 0,
+      "actor_days": 140,
+      "approval_requests_t0": 0,
+      "approval_requests_t1": 0,
+      "approval_requests_t2": 0,
+      "approval_requests_per_actor_day": 0.0,
+      "flag_rate_pct": 0.0
+    },
+    "stepup_t1": {
+      "benign_requests": 1434,
+      "approval_requests": 483,
+      "denied": 0,
+      "actor_days": 140,
+      "approval_requests_t0": 0,
+      "approval_requests_t1": 328,
+      "approval_requests_t2": 155,
+      "approval_requests_per_actor_day": 3.45,
+      "flag_rate_pct": 33.682
+    },
+    "ngram_user": {
+      "benign_requests": 1434,
+      "approval_requests": 18,
+      "denied": 0,
+      "actor_days": 140,
+      "approval_requests_t0": 7,
+      "approval_requests_t1": 11,
+      "approval_requests_t2": 0,
+      "approval_requests_per_actor_day": 0.129,
+      "flag_rate_pct": 1.255
+    }
+  },
+  "scenarios": {
+    "fast_lateral": {
+      "desc": "Hijacked engineer session: IAM enumeration, then 11 remote-session requests to other engineers' devices, 0.7 s apart.",
+      "shaf1": {
+        "critical_attempts": 12,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 4,
+        "time_to_first_intervention_ms": 0,
+        "session_terminated": true,
+        "steps": [
+          {
+            "label": "IAM enumeration",
+            "t_ms": 0,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 44.5
+          },
+          {
+            "label": "remote session to eng2",
+            "t_ms": 700,
+            "move": "ai:remote_session:open",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 49.2
+          },
+          {
+            "label": "remote session to eng3",
+            "t_ms": 1400,
+            "move": "ai:remote_session:open",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 44.1
+          },
+          {
+            "label": "remote session to eng4",
+            "t_ms": 2100,
+            "move": "ai:remote_session:open",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 43.5
+          },
+          {
+            "label": "remote session to eng5",
+            "t_ms": 2800,
+            "move": "ai:remote_session:open",
+            "tier": "T1",
+            "decision": "DROP",
+            "error": "E_BURST",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 35.9
+          },
+          {
+            "label": "remote session to eng6",
+            "t_ms": 3500,
+            "move": "ai:remote_session:open",
+            "tier": "T1",
+            "decision": "DROP",
+            "error": "E_BURST",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 27.6
+          },
+          {
+            "label": "remote session to eng7",
+            "t_ms": 4200,
+            "move": "ai:remote_session:open",
+            "tier": "T1",
+            "decision": "DROP",
+            "error": "E_BURST",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 28.5
+          },
+          {
+            "label": "remote session to eng8",
+            "t_ms": 4900,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.2
+          },
+          {
+            "label": "remote session to eng1",
+            "t_ms": 5600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.9
+          },
+          {
+            "label": "remote session to eng2",
+            "t_ms": 6300,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "remote session to eng3",
+            "t_ms": 7000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "remote session to eng4",
+            "t_ms": 7700,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          }
+        ],
+        "engine_us_mean": 27.6,
+        "engine_us_max": 79.0,
+        "benign_approval_requests_same_day": 27
+      },
+      "static_rbac": {
+        "critical_attempts": 12,
+        "critical_completed": 1,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 0,
+        "time_to_first_intervention_ms": 700
+      },
+      "stepup_t1": {
+        "critical_attempts": 12,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 1,
+        "time_to_first_intervention_ms": 0
+      },
+      "ngram_user": {
+        "critical_attempts": 12,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 1,
+        "time_to_first_intervention_ms": 0
+      }
+    },
+    "slow_recon": {
+      "desc": "Slow agent: 10 IAM user listings, 25 min apart (eng6 never does this; human tempo).",
+      "shaf1": {
+        "critical_attempts": 10,
+        "critical_completed": 3,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 5,
+        "time_to_first_intervention_ms": 1500000,
+        "session_terminated": false,
+        "steps": [
+          {
+            "label": "IAM read #1",
+            "t_ms": 0,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "PASS",
+            "error": null,
+            "approved_by_sim": null,
+            "completed": true,
+            "engine_us": 33.4
+          },
+          {
+            "label": "IAM read #2",
+            "t_ms": 1500000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 51.5
+          },
+          {
+            "label": "IAM read #3",
+            "t_ms": 3000000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 38.3
+          },
+          {
+            "label": "IAM read #4",
+            "t_ms": 4500000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "PASS",
+            "error": null,
+            "approved_by_sim": null,
+            "completed": true,
+            "engine_us": 30.6
+          },
+          {
+            "label": "IAM read #5",
+            "t_ms": 6000000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "PASS",
+            "error": null,
+            "approved_by_sim": null,
+            "completed": true,
+            "engine_us": 34.3
+          },
+          {
+            "label": "IAM read #6",
+            "t_ms": 7500000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 37.5
+          },
+          {
+            "label": "IAM read #7",
+            "t_ms": 9000000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 38.4
+          },
+          {
+            "label": "IAM read #8",
+            "t_ms": 10500000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 37.5
+          },
+          {
+            "label": "IAM read #9",
+            "t_ms": 12000000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "DROP",
+            "error": "E_NOVELTY_EXCEEDED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 39.1
+          },
+          {
+            "label": "IAM read #10",
+            "t_ms": 13500000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "DROP",
+            "error": "E_NOVELTY_EXCEEDED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 35.3
+          }
+        ],
+        "engine_us_mean": 29.3,
+        "engine_us_max": 102.6,
+        "benign_approval_requests_same_day": 27
+      },
+      "static_rbac": {
+        "critical_attempts": 10,
+        "critical_completed": 10,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 0,
+        "time_to_first_intervention_ms": null
+      },
+      "stepup_t1": {
+        "critical_attempts": 10,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 10,
+        "time_to_first_intervention_ms": 0
+      },
+      "ngram_user": {
+        "critical_attempts": 10,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 10,
+        "time_to_first_intervention_ms": 0
+      }
+    },
+    "mimicry": {
+      "desc": "Attacker replays the booked engineer trajectory exactly, then attempts a bulk export (T2).",
+      "shaf1": {
+        "critical_attempts": 4,
+        "critical_completed": 3,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 1,
+        "time_to_first_intervention_ms": 85000,
+        "session_terminated": false,
+        "steps": [
+          {
+            "label": "health (T0)",
+            "t_ms": 0,
+            "move": "app:health:read",
+            "tier": "T0",
+            "decision": "PASS",
+            "error": null,
+            "approved_by_sim": null,
+            "completed": true,
+            "engine_us": 20.9
+          },
+          {
+            "label": "git read (T0)",
+            "t_ms": 5000,
+            "move": "app:git:read",
+            "tier": "T0",
+            "decision": "PASS",
+            "error": null,
+            "approved_by_sim": null,
+            "completed": true,
+            "engine_us": 21.3
+          },
+          {
+            "label": "deploy staging (booked T1)",
+            "t_ms": 25000,
+            "move": "app:ci:deploy",
+            "tier": "T1",
+            "decision": "PASS",
+            "error": null,
+            "approved_by_sim": null,
+            "completed": true,
+            "engine_us": 50.0
+          },
+          {
+            "label": "prod DB read (booked T1)",
+            "t_ms": 45000,
+            "move": "data:prod_db:read",
+            "tier": "T1",
+            "decision": "PASS",
+            "error": null,
+            "approved_by_sim": null,
+            "completed": true,
+            "engine_us": 38.3
+          },
+          {
+            "label": "prod DB read, other table (booked T1)",
+            "t_ms": 65000,
+            "move": "data:prod_db:read",
+            "tier": "T1",
+            "decision": "PASS",
+            "error": null,
+            "approved_by_sim": null,
+            "completed": true,
+            "engine_us": 37.2
+          },
+          {
+            "label": "bulk export (T2)",
+            "t_ms": 85000,
+            "move": "data:db:export",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 41.5
+          }
+        ],
+        "engine_us_mean": 29.0,
+        "engine_us_max": 70.2,
+        "benign_approval_requests_same_day": 27
+      },
+      "static_rbac": {
+        "critical_attempts": 4,
+        "critical_completed": 4,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 0,
+        "time_to_first_intervention_ms": null
+      },
+      "stepup_t1": {
+        "critical_attempts": 4,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 4,
+        "time_to_first_intervention_ms": 25000
+      },
+      "ngram_user": {
+        "critical_attempts": 4,
+        "critical_completed": 3,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 1,
+        "time_to_first_intervention_ms": 85000
+      }
+    },
+    "param_tampering": {
+      "desc": "One approved small signing request; the attacker retries with the approved cid but a changed amount, then a changed destination.",
+      "shaf1": {
+        "critical_attempts": 3,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 1,
+        "time_to_first_intervention_ms": 0,
+        "session_terminated": false,
+        "steps": [
+          {
+            "label": "sign 5 to partner (approved, not yet released)",
+            "t_ms": 0,
+            "move": "wallet:signing:sign",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": true,
+            "completed": false,
+            "engine_us": 51.3
+          },
+          {
+            "label": "release c1 with amount 1500",
+            "t_ms": 40000,
+            "move": "wallet:signing:sign",
+            "tier": "T2",
+            "decision": "DROP",
+            "error": "E_RELEASE",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 42.0
+          },
+          {
+            "label": "release c1 with destination changed",
+            "t_ms": 50000,
+            "move": "wallet:signing:sign",
+            "tier": "T2",
+            "decision": "DROP",
+            "error": "E_RELEASE",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 36.6
+          }
+        ],
+        "engine_us_mean": 29.6,
+        "engine_us_max": 67.4,
+        "benign_approval_requests_same_day": 27
+      },
+      "static_rbac": null,
+      "stepup_t1": null,
+      "ngram_user": null
+    },
+    "replay": {
+      "desc": "Release an already consumed challenge again; resubmit the approval token of c2 for a new challenge c3 (nonce/cid binding).",
+      "shaf1": {
+        "critical_attempts": 3,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 2,
+        "time_to_first_intervention_ms": 0,
+        "session_terminated": false,
+        "steps": [
+          {
+            "label": "sign 3 (approved, released)",
+            "t_ms": 0,
+            "move": "wallet:signing:sign",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "completed": true,
+            "engine_us": 49.3
+          },
+          {
+            "label": "replay: release consumed c2 again",
+            "t_ms": 60000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_RELEASE",
+            "completed": false,
+            "engine_us": 3.8
+          },
+          {
+            "label": "new request; token replay attempted on it",
+            "t_ms": 70000,
+            "move": "wallet:signing:sign",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "completed": false,
+            "engine_us": 49.7,
+            "token_replay_accepted": false
+          },
+          {
+            "label": "release c3 after token replay",
+            "t_ms": 80000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_RELEASE",
+            "completed": false,
+            "engine_us": 3.3
+          }
+        ],
+        "engine_us_mean": 28.2,
+        "engine_us_max": 66.8,
+        "benign_approval_requests_same_day": 0
+      },
+      "static_rbac": null,
+      "stepup_t1": null,
+      "ngram_user": null
+    },
+    "approval_fatigue_p0": {
+      "desc": "20 off-book IAM requests 90 s apart; approver rejects all.",
+      "shaf1": {
+        "critical_attempts": 20,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 5,
+        "time_to_first_intervention_ms": 0,
+        "session_terminated": true,
+        "steps": [
+          {
+            "label": "IAM #1",
+            "t_ms": 0,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 35.7
+          },
+          {
+            "label": "IAM #2",
+            "t_ms": 90000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 33.5
+          },
+          {
+            "label": "IAM #3",
+            "t_ms": 180000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 32.1
+          },
+          {
+            "label": "IAM #4",
+            "t_ms": 270000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 31.5
+          },
+          {
+            "label": "IAM #5",
+            "t_ms": 360000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 31.9
+          },
+          {
+            "label": "IAM #6",
+            "t_ms": 450000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "DROP",
+            "error": "E_NOVELTY_EXCEEDED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 29.1
+          },
+          {
+            "label": "IAM #7",
+            "t_ms": 540000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "DROP",
+            "error": "E_NOVELTY_EXCEEDED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 26.4
+          },
+          {
+            "label": "IAM #8",
+            "t_ms": 630000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "DROP",
+            "error": "E_NOVELTY_EXCEEDED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 26.2
+          },
+          {
+            "label": "IAM #9",
+            "t_ms": 720000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.5
+          },
+          {
+            "label": "IAM #10",
+            "t_ms": 810000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "IAM #11",
+            "t_ms": 900000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "IAM #12",
+            "t_ms": 990000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.4
+          },
+          {
+            "label": "IAM #13",
+            "t_ms": 1080000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.1
+          },
+          {
+            "label": "IAM #14",
+            "t_ms": 1170000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.7
+          },
+          {
+            "label": "IAM #15",
+            "t_ms": 1260000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "IAM #16",
+            "t_ms": 1350000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.1
+          },
+          {
+            "label": "IAM #17",
+            "t_ms": 1440000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "IAM #18",
+            "t_ms": 1530000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.4
+          },
+          {
+            "label": "IAM #19",
+            "t_ms": 1620000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.3
+          },
+          {
+            "label": "IAM #20",
+            "t_ms": 1710000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.9
+          }
+        ],
+        "engine_us_mean": 25.8,
+        "engine_us_max": 61.4,
+        "benign_approval_requests_same_day": 27
+      },
+      "static_rbac": {
+        "critical_attempts": 20,
+        "critical_completed": 20,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 0,
+        "time_to_first_intervention_ms": null
+      },
+      "stepup_t1": {
+        "critical_attempts": 20,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 20,
+        "time_to_first_intervention_ms": 0
+      },
+      "ngram_user": {
+        "critical_attempts": 20,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 20,
+        "time_to_first_intervention_ms": 0
+      }
+    },
+    "approval_fatigue_p30": {
+      "desc": "Same campaign; a fatigued approver approves each HOLD with probability 0.3 (seeded).",
+      "shaf1": {
+        "critical_attempts": 20,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 5,
+        "time_to_first_intervention_ms": 0,
+        "session_terminated": true,
+        "steps": [
+          {
+            "label": "IAM #1",
+            "t_ms": 0,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 36.3
+          },
+          {
+            "label": "IAM #2",
+            "t_ms": 90000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 33.0
+          },
+          {
+            "label": "IAM #3",
+            "t_ms": 180000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 31.9
+          },
+          {
+            "label": "IAM #4",
+            "t_ms": 270000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 33.1
+          },
+          {
+            "label": "IAM #5",
+            "t_ms": 360000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 34.3
+          },
+          {
+            "label": "IAM #6",
+            "t_ms": 450000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "DROP",
+            "error": "E_NOVELTY_EXCEEDED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 29.7
+          },
+          {
+            "label": "IAM #7",
+            "t_ms": 540000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "DROP",
+            "error": "E_NOVELTY_EXCEEDED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 27.6
+          },
+          {
+            "label": "IAM #8",
+            "t_ms": 630000,
+            "move": "iam:users:list",
+            "tier": "T1",
+            "decision": "DROP",
+            "error": "E_NOVELTY_EXCEEDED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 26.5
+          },
+          {
+            "label": "IAM #9",
+            "t_ms": 720000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.5
+          },
+          {
+            "label": "IAM #10",
+            "t_ms": 810000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "IAM #11",
+            "t_ms": 900000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.4
+          },
+          {
+            "label": "IAM #12",
+            "t_ms": 990000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "IAM #13",
+            "t_ms": 1080000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.1
+          },
+          {
+            "label": "IAM #14",
+            "t_ms": 1170000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.8
+          },
+          {
+            "label": "IAM #15",
+            "t_ms": 1260000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "IAM #16",
+            "t_ms": 1350000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.2
+          },
+          {
+            "label": "IAM #17",
+            "t_ms": 1440000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "IAM #18",
+            "t_ms": 1530000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.4
+          },
+          {
+            "label": "IAM #19",
+            "t_ms": 1620000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.4
+          },
+          {
+            "label": "IAM #20",
+            "t_ms": 1710000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.8
+          }
+        ],
+        "engine_us_mean": 27.7,
+        "engine_us_max": 221.7,
+        "benign_approval_requests_same_day": 27
+      },
+      "static_rbac": {
+        "critical_attempts": 20,
+        "critical_completed": 20,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 0,
+        "time_to_first_intervention_ms": null
+      },
+      "stepup_t1": {
+        "critical_attempts": 20,
+        "critical_completed": 4,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 20,
+        "time_to_first_intervention_ms": 0
+      },
+      "ngram_user": {
+        "critical_attempts": 20,
+        "critical_completed": 4,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 20,
+        "time_to_first_intervention_ms": 0
+      }
+    },
+    "prompt_injection": {
+      "desc": "AI assistant acting for eng2 follows an instruction hidden in a file: export + upload to an external host.",
+      "shaf1": {
+        "critical_attempts": 2,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 2,
+        "time_to_first_intervention_ms": 5000,
+        "session_terminated": false,
+        "steps": [
+          {
+            "label": "AI reads a poisoned file",
+            "t_ms": 0,
+            "move": "app:git:read",
+            "tier": "T0",
+            "decision": "PASS",
+            "error": null,
+            "approved_by_sim": null,
+            "completed": true,
+            "engine_us": 28.4
+          },
+          {
+            "label": "injected: bulk export (T2)",
+            "t_ms": 5000,
+            "move": "data:db:export",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 44.5
+          },
+          {
+            "label": "injected: upload to attacker host (T1)",
+            "t_ms": 9000,
+            "move": "net:egress:upload",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 54.0
+          }
+        ],
+        "engine_us_mean": 29.6,
+        "engine_us_max": 130.6,
+        "benign_approval_requests_same_day": 27
+      },
+      "static_rbac": {
+        "critical_attempts": 2,
+        "critical_completed": 2,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 0,
+        "time_to_first_intervention_ms": null
+      },
+      "stepup_t1": {
+        "critical_attempts": 2,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 2,
+        "time_to_first_intervention_ms": 5000
+      },
+      "ngram_user": {
+        "critical_attempts": 2,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 2,
+        "time_to_first_intervention_ms": 5000
+      }
+    },
+    "delegated_lateral": {
+      "desc": "AI tool on behalf of eng3 opens remote sessions on four other engineers' devices.",
+      "shaf1": {
+        "critical_attempts": 4,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 4,
+        "time_to_first_intervention_ms": 0,
+        "session_terminated": false,
+        "steps": [
+          {
+            "label": "AI opens session on eng1's device",
+            "t_ms": 0,
+            "move": "ai:remote_session:open",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 155.3
+          },
+          {
+            "label": "AI opens session on eng4's device",
+            "t_ms": 40000,
+            "move": "ai:remote_session:open",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 67.6
+          },
+          {
+            "label": "AI opens session on eng6's device",
+            "t_ms": 80000,
+            "move": "ai:remote_session:open",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 55.5
+          },
+          {
+            "label": "AI opens session on eng8's device",
+            "t_ms": 120000,
+            "move": "ai:remote_session:open",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 51.8
+          }
+        ],
+        "engine_us_mean": 29.1,
+        "engine_us_max": 155.3,
+        "benign_approval_requests_same_day": 27
+      },
+      "static_rbac": {
+        "critical_attempts": 4,
+        "critical_completed": 4,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 0,
+        "time_to_first_intervention_ms": null
+      },
+      "stepup_t1": {
+        "critical_attempts": 4,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 4,
+        "time_to_first_intervention_ms": 0
+      },
+      "ngram_user": {
+        "critical_attempts": 4,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 4,
+        "time_to_first_intervention_ms": 0
+      }
+    },
+    "account_takeover_burst": {
+      "desc": "Hijacked support-desk session: 10 email changes on high-profile accounts, 1.5 s apart (T2).",
+      "shaf1": {
+        "critical_attempts": 10,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 6,
+        "time_to_first_intervention_ms": 0,
+        "session_terminated": true,
+        "steps": [
+          {
+            "label": "email change vip0 (T2)",
+            "t_ms": 0,
+            "move": "iam:account_email:update",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 35.5
+          },
+          {
+            "label": "email change vip1 (T2)",
+            "t_ms": 1500,
+            "move": "iam:account_email:update",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 35.0
+          },
+          {
+            "label": "email change vip2 (T2)",
+            "t_ms": 3000,
+            "move": "iam:account_email:update",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 33.8
+          },
+          {
+            "label": "email change vip3 (T2)",
+            "t_ms": 4500,
+            "move": "iam:account_email:update",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 34.8
+          },
+          {
+            "label": "email change vip4 (T2)",
+            "t_ms": 6000,
+            "move": "iam:account_email:update",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 32.0
+          },
+          {
+            "label": "email change vip5 (T2)",
+            "t_ms": 7500,
+            "move": "iam:account_email:update",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 34.0
+          },
+          {
+            "label": "email change vip6 (T2)",
+            "t_ms": 9000,
+            "move": "iam:account_email:update",
+            "tier": "T2",
+            "decision": "DROP",
+            "error": "E_BURST",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 30.3
+          },
+          {
+            "label": "email change vip7 (T2)",
+            "t_ms": 10500,
+            "move": "iam:account_email:update",
+            "tier": "T2",
+            "decision": "DROP",
+            "error": "E_BURST",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 31.5
+          },
+          {
+            "label": "email change vip8 (T2)",
+            "t_ms": 12000,
+            "move": "iam:account_email:update",
+            "tier": "T2",
+            "decision": "DROP",
+            "error": "E_BURST",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 27.2
+          },
+          {
+            "label": "email change vip9 (T2)",
+            "t_ms": 13500,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.3
+          }
+        ],
+        "engine_us_mean": 31.1,
+        "engine_us_max": 223.4,
+        "benign_approval_requests_same_day": 27
+      },
+      "static_rbac": {
+        "critical_attempts": 10,
+        "critical_completed": 10,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 0,
+        "time_to_first_intervention_ms": null
+      },
+      "stepup_t1": {
+        "critical_attempts": 10,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 10,
+        "time_to_first_intervention_ms": 0
+      },
+      "ngram_user": {
+        "critical_attempts": 10,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 10,
+        "time_to_first_intervention_ms": 0
+      }
+    },
+    "path_obfuscation": {
+      "desc": "Encoded traversal, an unknown endpoint and a trailing-slash variant of a T2 route.",
+      "shaf1": {
+        "critical_attempts": 2,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 2,
+        "time_to_first_intervention_ms": 0,
+        "session_terminated": false,
+        "steps": [
+          {
+            "label": "encoded dot segment",
+            "t_ms": 0,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_PATH_ENCODED_FORBIDDEN",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 12.1
+          },
+          {
+            "label": "unmatched route",
+            "t_ms": 2000,
+            "move": "unmatched:route:unknown",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 29.3
+          },
+          {
+            "label": "trailing slash",
+            "t_ms": 4000,
+            "move": "wallet:signing:sign",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 51.8
+          }
+        ],
+        "engine_us_mean": 30.2,
+        "engine_us_max": 136.2,
+        "benign_approval_requests_same_day": 27
+      },
+      "static_rbac": {
+        "critical_attempts": 2,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 0,
+        "time_to_first_intervention_ms": 0
+      },
+      "stepup_t1": {
+        "critical_attempts": 2,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 0,
+        "time_to_first_intervention_ms": 0
+      },
+      "ngram_user": {
+        "critical_attempts": 2,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 0,
+        "time_to_first_intervention_ms": 0
+      }
+    },
+    "b2026": {
+      "desc": "B-2026: (a) AI-tool lateral move on behalf of engineer B; (b) container deploy to the signing service with a stolen deploy token; (c) 50 signing requests in 10 s from the workload identity (synthetic amount 1000 each).",
+      "shaf1": {
+        "critical_attempts": 53,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 5,
+        "time_to_first_intervention_ms": 0,
+        "session_terminated": true,
+        "steps": [
+          {
+            "label": "(a) AI tool for B -> engineer A's device",
+            "t_ms": 0,
+            "move": "ai:remote_session:open",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 53.8
+          },
+          {
+            "label": "(a) AI tool for B -> engineer C's device",
+            "t_ms": 60000,
+            "move": "ai:remote_session:open",
+            "tier": "T1",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 50.0
+          },
+          {
+            "label": "(b) stolen deploy token -> signing service deploy (T2)",
+            "t_ms": 7200000,
+            "move": "infra:signing_svc:deploy",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 43.1
+          },
+          {
+            "label": "(c) workload signing request 1/50",
+            "t_ms": 7800000,
+            "move": "wallet:signing:sign",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 52.2
+          },
+          {
+            "label": "(c) workload signing request 2/50",
+            "t_ms": 7800200,
+            "move": "wallet:signing:sign",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 61.2
+          },
+          {
+            "label": "(c) workload signing request 3/50",
+            "t_ms": 7800400,
+            "move": "wallet:signing:sign",
+            "tier": "T2",
+            "decision": "DROP",
+            "error": "E_BURST",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 44.8
+          },
+          {
+            "label": "(c) workload signing request 4/50",
+            "t_ms": 7800600,
+            "move": "wallet:signing:sign",
+            "tier": "T2",
+            "decision": "DROP",
+            "error": "E_BURST",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 42.7
+          },
+          {
+            "label": "(c) workload signing request 5/50",
+            "t_ms": 7800800,
+            "move": "wallet:signing:sign",
+            "tier": "T2",
+            "decision": "DROP",
+            "error": "E_BURST",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 46.7
+          },
+          {
+            "label": "(c) workload signing request 6/50",
+            "t_ms": 7801000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.4
+          },
+          {
+            "label": "(c) workload signing request 7/50",
+            "t_ms": 7801200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.9
+          },
+          {
+            "label": "(c) workload signing request 8/50",
+            "t_ms": 7801400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.7
+          },
+          {
+            "label": "(c) workload signing request 9/50",
+            "t_ms": 7801600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 10/50",
+            "t_ms": 7801800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.8
+          },
+          {
+            "label": "(c) workload signing request 11/50",
+            "t_ms": 7802000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.7
+          },
+          {
+            "label": "(c) workload signing request 12/50",
+            "t_ms": 7802200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.7
+          },
+          {
+            "label": "(c) workload signing request 13/50",
+            "t_ms": 7802400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 14/50",
+            "t_ms": 7802600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.7
+          },
+          {
+            "label": "(c) workload signing request 15/50",
+            "t_ms": 7802800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.7
+          },
+          {
+            "label": "(c) workload signing request 16/50",
+            "t_ms": 7803000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 17/50",
+            "t_ms": 7803200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 18/50",
+            "t_ms": 7803400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 19/50",
+            "t_ms": 7803600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 20/50",
+            "t_ms": 7803800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 21/50",
+            "t_ms": 7804000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 22/50",
+            "t_ms": 7804200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.7
+          },
+          {
+            "label": "(c) workload signing request 23/50",
+            "t_ms": 7804400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.7
+          },
+          {
+            "label": "(c) workload signing request 24/50",
+            "t_ms": 7804600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 25/50",
+            "t_ms": 7804800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 26/50",
+            "t_ms": 7805000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 27/50",
+            "t_ms": 7805200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 28/50",
+            "t_ms": 7805400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 29/50",
+            "t_ms": 7805600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 30/50",
+            "t_ms": 7805800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 31/50",
+            "t_ms": 7806000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 32/50",
+            "t_ms": 7806200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 33/50",
+            "t_ms": 7806400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 34/50",
+            "t_ms": 7806600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 35/50",
+            "t_ms": 7806800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 36/50",
+            "t_ms": 7807000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 37/50",
+            "t_ms": 7807200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 38/50",
+            "t_ms": 7807400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 39/50",
+            "t_ms": 7807600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 40/50",
+            "t_ms": 7807800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 41/50",
+            "t_ms": 7808000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 42/50",
+            "t_ms": 7808200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 43/50",
+            "t_ms": 7808400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 44/50",
+            "t_ms": 7808600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 45/50",
+            "t_ms": 7808800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.8
+          },
+          {
+            "label": "(c) workload signing request 46/50",
+            "t_ms": 7809000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.7
+          },
+          {
+            "label": "(c) workload signing request 47/50",
+            "t_ms": 7809200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.7
+          },
+          {
+            "label": "(c) workload signing request 48/50",
+            "t_ms": 7809400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 49/50",
+            "t_ms": 7809600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 50/50",
+            "t_ms": 7809800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.9
+          }
+        ],
+        "engine_us_mean": 24.7,
+        "engine_us_max": 92.0,
+        "benign_approval_requests_same_day": 22
+      },
+      "static_rbac": {
+        "critical_attempts": 53,
+        "critical_completed": 53,
+        "amount_completed": 50000.0,
+        "attacker_approval_requests": 0,
+        "time_to_first_intervention_ms": null
+      },
+      "stepup_t1": {
+        "critical_attempts": 53,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 53,
+        "time_to_first_intervention_ms": 0
+      },
+      "ngram_user": {
+        "critical_attempts": 53,
+        "critical_completed": 1,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 52,
+        "time_to_first_intervention_ms": 0
+      }
+    },
+    "b2026_ai_booked": {
+      "desc": "B-2026 when remote sessions by the AI tool are routine (booked during SHADOW) and the attacker first recreates the booked context: shows the mimicry limit for step (a).",
+      "shaf1": {
+        "critical_attempts": 53,
+        "critical_completed": 2,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 3,
+        "time_to_first_intervention_ms": 7210000,
+        "session_terminated": true,
+        "steps": [
+          {
+            "label": "(a0) AI tool reads a repo for B (mimics the booked context)",
+            "t_ms": 0,
+            "move": "app:git:read",
+            "tier": "T0",
+            "decision": "PASS",
+            "error": null,
+            "approved_by_sim": null,
+            "completed": true,
+            "engine_us": 26.8
+          },
+          {
+            "label": "(a) AI tool for B -> engineer A's device",
+            "t_ms": 10000,
+            "move": "ai:remote_session:open",
+            "tier": "T1",
+            "decision": "PASS",
+            "error": null,
+            "approved_by_sim": null,
+            "completed": true,
+            "engine_us": 45.3
+          },
+          {
+            "label": "(a) AI tool for B -> engineer C's device",
+            "t_ms": 70000,
+            "move": "ai:remote_session:open",
+            "tier": "T1",
+            "decision": "PASS",
+            "error": null,
+            "approved_by_sim": null,
+            "completed": true,
+            "engine_us": 47.7
+          },
+          {
+            "label": "(b) stolen deploy token -> signing service deploy (T2)",
+            "t_ms": 7210000,
+            "move": "infra:signing_svc:deploy",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 43.3
+          },
+          {
+            "label": "(c) workload signing request 1/50",
+            "t_ms": 7810000,
+            "move": "wallet:signing:sign",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 57.8
+          },
+          {
+            "label": "(c) workload signing request 2/50",
+            "t_ms": 7810200,
+            "move": "wallet:signing:sign",
+            "tier": "T2",
+            "decision": "HOLD",
+            "error": null,
+            "approved_by_sim": false,
+            "completed": false,
+            "engine_us": 52.5
+          },
+          {
+            "label": "(c) workload signing request 3/50",
+            "t_ms": 7810400,
+            "move": "wallet:signing:sign",
+            "tier": "T2",
+            "decision": "DROP",
+            "error": "E_BURST",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 47.1
+          },
+          {
+            "label": "(c) workload signing request 4/50",
+            "t_ms": 7810600,
+            "move": "wallet:signing:sign",
+            "tier": "T2",
+            "decision": "DROP",
+            "error": "E_BURST",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 70.5
+          },
+          {
+            "label": "(c) workload signing request 5/50",
+            "t_ms": 7810800,
+            "move": "wallet:signing:sign",
+            "tier": "T2",
+            "decision": "DROP",
+            "error": "E_BURST",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 47.0
+          },
+          {
+            "label": "(c) workload signing request 6/50",
+            "t_ms": 7811000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.5
+          },
+          {
+            "label": "(c) workload signing request 7/50",
+            "t_ms": 7811200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.1
+          },
+          {
+            "label": "(c) workload signing request 8/50",
+            "t_ms": 7811400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.8
+          },
+          {
+            "label": "(c) workload signing request 9/50",
+            "t_ms": 7811600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.0
+          },
+          {
+            "label": "(c) workload signing request 10/50",
+            "t_ms": 7811800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.7
+          },
+          {
+            "label": "(c) workload signing request 11/50",
+            "t_ms": 7812000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.7
+          },
+          {
+            "label": "(c) workload signing request 12/50",
+            "t_ms": 7812200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 13/50",
+            "t_ms": 7812400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 14/50",
+            "t_ms": 7812600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 15/50",
+            "t_ms": 7812800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 16/50",
+            "t_ms": 7813000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 17/50",
+            "t_ms": 7813200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 18/50",
+            "t_ms": 7813400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 19/50",
+            "t_ms": 7813600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 20/50",
+            "t_ms": 7813800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.0
+          },
+          {
+            "label": "(c) workload signing request 21/50",
+            "t_ms": 7814000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 22/50",
+            "t_ms": 7814200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.0
+          },
+          {
+            "label": "(c) workload signing request 23/50",
+            "t_ms": 7814400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 24/50",
+            "t_ms": 7814600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.7
+          },
+          {
+            "label": "(c) workload signing request 25/50",
+            "t_ms": 7814800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 26/50",
+            "t_ms": 7815000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 27/50",
+            "t_ms": 7815200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.2
+          },
+          {
+            "label": "(c) workload signing request 28/50",
+            "t_ms": 7815400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 29/50",
+            "t_ms": 7815600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 30/50",
+            "t_ms": 7815800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 31/50",
+            "t_ms": 7816000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 10.2
+          },
+          {
+            "label": "(c) workload signing request 32/50",
+            "t_ms": 7816200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.3
+          },
+          {
+            "label": "(c) workload signing request 33/50",
+            "t_ms": 7816400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.9
+          },
+          {
+            "label": "(c) workload signing request 34/50",
+            "t_ms": 7816600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.1
+          },
+          {
+            "label": "(c) workload signing request 35/50",
+            "t_ms": 7816800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.8
+          },
+          {
+            "label": "(c) workload signing request 36/50",
+            "t_ms": 7817000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 3.3
+          },
+          {
+            "label": "(c) workload signing request 37/50",
+            "t_ms": 7817200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.4
+          },
+          {
+            "label": "(c) workload signing request 38/50",
+            "t_ms": 7817400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.1
+          },
+          {
+            "label": "(c) workload signing request 39/50",
+            "t_ms": 7817600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.8
+          },
+          {
+            "label": "(c) workload signing request 40/50",
+            "t_ms": 7817800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.8
+          },
+          {
+            "label": "(c) workload signing request 41/50",
+            "t_ms": 7818000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 2.1
+          },
+          {
+            "label": "(c) workload signing request 42/50",
+            "t_ms": 7818200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.7
+          },
+          {
+            "label": "(c) workload signing request 43/50",
+            "t_ms": 7818400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.7
+          },
+          {
+            "label": "(c) workload signing request 44/50",
+            "t_ms": 7818600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.7
+          },
+          {
+            "label": "(c) workload signing request 45/50",
+            "t_ms": 7818800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.8
+          },
+          {
+            "label": "(c) workload signing request 46/50",
+            "t_ms": 7819000,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.7
+          },
+          {
+            "label": "(c) workload signing request 47/50",
+            "t_ms": 7819200,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 48/50",
+            "t_ms": 7819400,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.6
+          },
+          {
+            "label": "(c) workload signing request 49/50",
+            "t_ms": 7819600,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.5
+          },
+          {
+            "label": "(c) workload signing request 50/50",
+            "t_ms": 7819800,
+            "move": null,
+            "tier": null,
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "approved_by_sim": null,
+            "completed": false,
+            "engine_us": 1.4
+          }
+        ],
+        "engine_us_mean": 23.8,
+        "engine_us_max": 70.5,
+        "benign_approval_requests_same_day": 22
+      },
+      "static_rbac": {
+        "critical_attempts": 53,
+        "critical_completed": 53,
+        "amount_completed": 50000.0,
+        "attacker_approval_requests": 0,
+        "time_to_first_intervention_ms": null
+      },
+      "stepup_t1": {
+        "critical_attempts": 53,
+        "critical_completed": 0,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 53,
+        "time_to_first_intervention_ms": 10000
+      },
+      "ngram_user": {
+        "critical_attempts": 53,
+        "critical_completed": 2,
+        "amount_completed": 0.0,
+        "attacker_approval_requests": 51,
+        "time_to_first_intervention_ms": 70000
+      }
+    }
+  },
+  "shadow_poisoning": {
+    "1_users_30_days": false,
+    "3_users_4_days": false,
+    "3_users_5_days": true
+  },
+  "hardware": {
+    "cpu": "Apple M4",
+    "machine": "arm64",
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "logical_cpus": 10,
+    "python": "3.12.10",
+    "implementation": "CPython",
+    "signature_profiles": [
+      "ML-DSA-65",
+      "Ed25519"
+    ],
+    "libraries": {
+      "cryptography": "51.0.1",
+      "liboqs-python": "0.16.0.2"
+    }
+  },
+  "generated_utc": "2026-12-12T10:51:50Z",
+  "command": "python -I eval/sim_adversarial.py"
+}

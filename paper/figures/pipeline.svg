@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="214" viewBox="0 64 960 214" font-family="Hanken Grotesk, Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">SHADOW to book to ENFORCE</title>
+<desc id="d">Three stages: observe without blocking, build a reviewed and signed book of common patterns, then enforce. Source: Schematic. Defaults k = 3 users, d = 5 days (spec §10.4, tools/book_build.py). Book entries are T1 patterns only; T2 is never booked.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1b1e22"/></marker><marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#5c636b"/></marker><marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1f3a5f"/></marker></defs>
+<rect x="0" y="64" width="960" height="214" fill="#ffffff"/>
+<rect x="32.0" y="96.0" width="268.0" height="150.0" rx="0" fill="#ffffff" stroke="#b9bec4" stroke-width="1.2"/>
+<text x="52.0" y="128.0" font-size="16" fill="#1b1e22" text-anchor="start" font-weight="600">1  SHADOW</text>
+<text x="52.0" y="148.0" font-size="12" fill="#5c636b" text-anchor="start" font-weight="normal" font-style="italic">observe, never block</text>
+<text x="52.0" y="182.0" font-size="13" fill="#1b1e22" text-anchor="start" font-weight="normal">every request passes</text>
+<text x="52.0" y="201.0" font-size="13" fill="#1b1e22" text-anchor="start" font-weight="normal">decisions are logged</text>
+<text x="52.0" y="220.0" font-size="13" fill="#1b1e22" text-anchor="start" font-weight="normal">(what would have happened)</text>
+<line x1="306.0" y1="171.0" x2="336.0" y2="171.0" stroke="#1b1e22" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="342.0" y="96.0" width="268.0" height="150.0" rx="0" fill="#ffffff" stroke="#b9bec4" stroke-width="1.2"/>
+<text x="362.0" y="128.0" font-size="16" fill="#1b1e22" text-anchor="start" font-weight="600">2  Book</text>
+<text x="362.0" y="148.0" font-size="12" fill="#5c636b" text-anchor="start" font-weight="normal" font-style="italic">review and sign</text>
+<text x="362.0" y="182.0" font-size="13" fill="#1b1e22" text-anchor="start" font-weight="normal">patterns used by ≥ k users</text>
+<text x="362.0" y="201.0" font-size="13" fill="#1b1e22" text-anchor="start" font-weight="normal">on ≥ d days, human</text>
+<text x="362.0" y="220.0" font-size="13" fill="#1b1e22" text-anchor="start" font-weight="normal">review, signature</text>
+<line x1="616.0" y1="171.0" x2="646.0" y2="171.0" stroke="#1b1e22" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="652.0" y="96.0" width="268.0" height="150.0" rx="0" fill="#eef1f5" stroke="#1f3a5f" stroke-width="1.2"/>
+<text x="672.0" y="128.0" font-size="16" fill="#1f3a5f" text-anchor="start" font-weight="600">3  ENFORCE</text>
+<text x="672.0" y="148.0" font-size="12" fill="#5c636b" text-anchor="start" font-weight="normal" font-style="italic">decide inline</text>
+<text x="672.0" y="182.0" font-size="13" fill="#1b1e22" text-anchor="start" font-weight="normal">book match → PASS</text>
+<text x="672.0" y="201.0" font-size="13" fill="#1b1e22" text-anchor="start" font-weight="normal">off-book T1, any T2 → HOLD</text>
+<text x="672.0" y="220.0" font-size="13" fill="#1b1e22" text-anchor="start" font-weight="normal">budgets → DROP</text>
+</svg>

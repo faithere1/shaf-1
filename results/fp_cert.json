@@ -1,0 +1,1006 @@
+{
+  "dataset": "cert",
+  "dataset_meta": {
+    "dataset": "CERT Insider Threat r4.2 (doi:10.1184/R1/12841247.v1)",
+    "r4.2_tar_sha256_expected": "586446b00e83ce5cdabf9dc889b0b6e7a9f44556cee3c03d39445d790122556c",
+    "files_used": [
+      "logon.csv",
+      "device.csv",
+      "file.csv",
+      "email.csv",
+      "LDAP/*.csv"
+    ],
+    "files_not_used": [
+      "http.csv (no method/upload field in r4.2)",
+      "psychometric.csv"
+    ],
+    "users_with_role": 1000,
+    "roles": 42,
+    "insider_users_labelled": 72,
+    "insider_event_ids": 7323,
+    "counts": {
+      "events": 3749490,
+      "events_T0": 1786311,
+      "malicious_events": 1973,
+      "events_T1": 1963179
+    },
+    "epoch": "2010-01-01T00:00:00 (day 0)",
+    "generated_utc": "2026-12-12T11:27:08Z"
+  },
+  "events_file_sha256": "2735afe99a69b93d7ce72b791de1c26a4f12f31224c33a57f77c13f6d53ecbe7",
+  "first_day": 1,
+  "last_day": 501,
+  "distinct_moves": 973,
+  "engine_params": {
+    "w": 4,
+    "ttl_r_ms": 1800000,
+    "novelty_budget": 5,
+    "novelty_window_ms": 86400000,
+    "deny_limit": 3,
+    "burst_profiles": "none"
+  },
+  "runs": [
+    {
+      "n_shadow_days": 8,
+      "prefix_len": 0,
+      "ngram_n": 3,
+      "book_support": {
+        "min_users": 3,
+        "min_days": 5
+      },
+      "shadow": {
+        "PASS": 25007,
+        "events": 58167,
+        "malicious": 0,
+        "malicious_flagged": 0,
+        "HOLD": 16492,
+        "DROP": 16668
+      },
+      "book": {
+        "records": 58167,
+        "used": 58167,
+        "skipped": 0,
+        "sessions": 5101,
+        "t1_patterns": 756,
+        "entries": 123
+      },
+      "enforce": {
+        "enforce_days": [
+          8,
+          501
+        ],
+        "benign_events": 3689350,
+        "benign_t1_t2_events": 1930700,
+        "shaf1_decisions": {
+          "PASS": 3497107,
+          "HOLD": 93062,
+          "approved": 92988,
+          "released_pass": 92988,
+          "release_failed": 0,
+          "DROP": 101154,
+          "drop_E_NOVELTY_EXCEEDED": 14674,
+          "drop_E_SESSION_TERMINATED": 86480,
+          "malicious_hold_rejected": 74
+        },
+        "shaf1_terminated_user_days": 4265,
+        "shaf1_terminations_by_trigger": {
+          "benign": 4262,
+          "malicious": 3
+        },
+        "shaf1_catch_causes": {
+          "events": {
+            "hold": 74,
+            "drop_direct": 15,
+            "drop_after_malicious_termination": 1,
+            "drop_after_benign_termination": 28,
+            "pass": 1855
+          },
+          "users": {
+            "hold": 14,
+            "drop_direct": 3,
+            "drop_after_malicious_termination": 1,
+            "drop_after_benign_termination": 3,
+            "pass": 71
+          },
+          "catch_rate_own_events_pct": 4.56,
+          "malicious_users_flagged_own": 14,
+          "malicious_users_flagged_only_after_benign_termination": 1
+        },
+        "methods": {
+          "shaf1": {
+            "all": {
+              "user_days": 325174,
+              "benign_events": 3689350,
+              "approval_requests_per_user_day_mean": 0.286,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 2,
+              "approval_requests_per_user_day_max": 5,
+              "drops_per_user_day_mean": 0.3109,
+              "user_days_with_any_flag_pct": 11.432,
+              "fp_rate_events_pct": 5.261
+            },
+            "first_week": {
+              "user_days": 5114,
+              "benign_events": 58413,
+              "approval_requests_per_user_day_mean": 0.3181,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 3,
+              "approval_requests_per_user_day_max": 5,
+              "drops_per_user_day_mean": 0.2964,
+              "user_days_with_any_flag_pct": 13.297,
+              "fp_rate_events_pct": 5.3807
+            },
+            "steady_state": {
+              "user_days": 320060,
+              "benign_events": 3630937,
+              "approval_requests_per_user_day_mean": 0.2854,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 2,
+              "approval_requests_per_user_day_max": 5,
+              "drops_per_user_day_mean": 0.3112,
+              "user_days_with_any_flag_pct": 11.402,
+              "fp_rate_events_pct": 5.2591
+            },
+            "fp_rate_benign_t1_t2_events_pct": 9.2292,
+            "malicious_events": 1973,
+            "malicious_events_flagged": 118,
+            "catch_rate_events_pct": 5.98,
+            "malicious_users": 72,
+            "malicious_users_flagged": 15
+          },
+          "static_rbac": {
+            "all": {
+              "user_days": 325174,
+              "benign_events": 3689350,
+              "approval_requests_per_user_day_mean": 0.0,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 0,
+              "approval_requests_per_user_day_max": 0,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 0.0,
+              "fp_rate_events_pct": 0.0
+            },
+            "first_week": {
+              "user_days": 5114,
+              "benign_events": 58413,
+              "approval_requests_per_user_day_mean": 0.0,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 0,
+              "approval_requests_per_user_day_max": 0,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 0.0,
+              "fp_rate_events_pct": 0.0
+            },
+            "steady_state": {
+              "user_days": 320060,
+              "benign_events": 3630937,
+              "approval_requests_per_user_day_mean": 0.0,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 0,
+              "approval_requests_per_user_day_max": 0,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 0.0,
+              "fp_rate_events_pct": 0.0
+            },
+            "fp_rate_benign_t1_t2_events_pct": 0.0,
+            "malicious_events": 1973,
+            "malicious_events_flagged": 0,
+            "catch_rate_events_pct": 0.0,
+            "malicious_users": 72,
+            "malicious_users_flagged": 0
+          },
+          "stepup_t1": {
+            "all": {
+              "user_days": 325174,
+              "benign_events": 3689350,
+              "approval_requests_per_user_day_mean": 5.9374,
+              "approval_requests_per_user_day_p50": 4,
+              "approval_requests_per_user_day_p95": 18,
+              "approval_requests_per_user_day_max": 78,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 87.479,
+              "fp_rate_events_pct": 52.3317
+            },
+            "first_week": {
+              "user_days": 5114,
+              "benign_events": 58413,
+              "approval_requests_per_user_day_mean": 5.9552,
+              "approval_requests_per_user_day_p50": 4,
+              "approval_requests_per_user_day_p95": 19,
+              "approval_requests_per_user_day_max": 78,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 87.133,
+              "fp_rate_events_pct": 52.1374
+            },
+            "steady_state": {
+              "user_days": 320060,
+              "benign_events": 3630937,
+              "approval_requests_per_user_day_mean": 5.9372,
+              "approval_requests_per_user_day_p50": 4,
+              "approval_requests_per_user_day_p95": 18,
+              "approval_requests_per_user_day_max": 78,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 87.485,
+              "fp_rate_events_pct": 52.3348
+            },
+            "fp_rate_benign_t1_t2_events_pct": 100.0,
+            "malicious_events": 1973,
+            "malicious_events_flagged": 1814,
+            "catch_rate_events_pct": 91.94,
+            "malicious_users": 72,
+            "malicious_users_flagged": 70
+          },
+          "ngram_user": {
+            "all": {
+              "user_days": 325174,
+              "benign_events": 3689350,
+              "approval_requests_per_user_day_mean": 1.9611,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 9,
+              "approval_requests_per_user_day_max": 43,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 49.849,
+              "fp_rate_events_pct": 17.2849
+            },
+            "first_week": {
+              "user_days": 5114,
+              "benign_events": 58413,
+              "approval_requests_per_user_day_mean": 2.0796,
+              "approval_requests_per_user_day_p50": 1,
+              "approval_requests_per_user_day_p95": 10,
+              "approval_requests_per_user_day_max": 38,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 51.31,
+              "fp_rate_events_pct": 18.2066
+            },
+            "steady_state": {
+              "user_days": 320060,
+              "benign_events": 3630937,
+              "approval_requests_per_user_day_mean": 1.9592,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 9,
+              "approval_requests_per_user_day_max": 43,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 49.826,
+              "fp_rate_events_pct": 17.2701
+            },
+            "fp_rate_benign_t1_t2_events_pct": 22.9403,
+            "malicious_events": 1973,
+            "malicious_events_flagged": 1226,
+            "catch_rate_events_pct": 62.14,
+            "malicious_users": 72,
+            "malicious_users_flagged": 72
+          }
+        }
+      },
+      "shadow_days": 7,
+      "runtime_s": 73.9
+    },
+    {
+      "n_shadow_days": 8,
+      "prefix_len": 1,
+      "ngram_n": 3,
+      "book_support": {
+        "min_users": 3,
+        "min_days": 5
+      },
+      "shadow": {
+        "PASS": 25007,
+        "events": 58167,
+        "malicious": 0,
+        "malicious_flagged": 0,
+        "HOLD": 16492,
+        "DROP": 16668
+      },
+      "book": {
+        "records": 58167,
+        "used": 58167,
+        "skipped": 0,
+        "sessions": 5101,
+        "t1_patterns": 2126,
+        "entries": 299
+      },
+      "enforce": {
+        "enforce_days": [
+          8,
+          501
+        ],
+        "benign_events": 3689350,
+        "benign_t1_t2_events": 1930700,
+        "shaf1_decisions": {
+          "PASS": 3394951,
+          "HOLD": 138534,
+          "approved": 138413,
+          "released_pass": 138413,
+          "release_failed": 0,
+          "DROP": 157838,
+          "drop_E_NOVELTY_EXCEEDED": 27207,
+          "drop_E_SESSION_TERMINATED": 130631,
+          "malicious_hold_rejected": 121
+        },
+        "shaf1_terminated_user_days": 7590,
+        "shaf1_terminations_by_trigger": {
+          "benign": 7577,
+          "malicious": 13
+        },
+        "shaf1_catch_causes": {
+          "events": {
+            "hold": 121,
+            "drop_direct": 43,
+            "drop_after_malicious_termination": 28,
+            "drop_after_benign_termination": 60,
+            "pass": 1721
+          },
+          "users": {
+            "hold": 17,
+            "drop_direct": 9,
+            "drop_after_malicious_termination": 6,
+            "drop_after_benign_termination": 8,
+            "pass": 71
+          },
+          "catch_rate_own_events_pct": 9.73,
+          "malicious_users_flagged_own": 19,
+          "malicious_users_flagged_only_after_benign_termination": 2
+        },
+        "methods": {
+          "shaf1": {
+            "all": {
+              "user_days": 325174,
+              "benign_events": 3689350,
+              "approval_requests_per_user_day_mean": 0.4257,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 4,
+              "approval_requests_per_user_day_max": 5,
+              "drops_per_user_day_mean": 0.485,
+              "user_days_with_any_flag_pct": 15.261,
+              "fp_rate_events_pct": 8.0263
+            },
+            "first_week": {
+              "user_days": 5114,
+              "benign_events": 58413,
+              "approval_requests_per_user_day_mean": 0.4748,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 4,
+              "approval_requests_per_user_day_max": 5,
+              "drops_per_user_day_mean": 0.5401,
+              "user_days_with_any_flag_pct": 17.227,
+              "fp_rate_events_pct": 8.885
+            },
+            "steady_state": {
+              "user_days": 320060,
+              "benign_events": 3630937,
+              "approval_requests_per_user_day_mean": 0.4249,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 4,
+              "approval_requests_per_user_day_max": 5,
+              "drops_per_user_day_mean": 0.4841,
+              "user_days_with_any_flag_pct": 15.229,
+              "fp_rate_events_pct": 8.0125
+            },
+            "fp_rate_benign_t1_t2_events_pct": 14.1687,
+            "malicious_events": 1973,
+            "malicious_events_flagged": 252,
+            "catch_rate_events_pct": 12.77,
+            "malicious_users": 72,
+            "malicious_users_flagged": 21
+          },
+          "static_rbac": {
+            "all": {
+              "user_days": 325174,
+              "benign_events": 3689350,
+              "approval_requests_per_user_day_mean": 0.0,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 0,
+              "approval_requests_per_user_day_max": 0,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 0.0,
+              "fp_rate_events_pct": 0.0
+            },
+            "first_week": {
+              "user_days": 5114,
+              "benign_events": 58413,
+              "approval_requests_per_user_day_mean": 0.0,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 0,
+              "approval_requests_per_user_day_max": 0,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 0.0,
+              "fp_rate_events_pct": 0.0
+            },
+            "steady_state": {
+              "user_days": 320060,
+              "benign_events": 3630937,
+              "approval_requests_per_user_day_mean": 0.0,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 0,
+              "approval_requests_per_user_day_max": 0,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 0.0,
+              "fp_rate_events_pct": 0.0
+            },
+            "fp_rate_benign_t1_t2_events_pct": 0.0,
+            "malicious_events": 1973,
+            "malicious_events_flagged": 0,
+            "catch_rate_events_pct": 0.0,
+            "malicious_users": 72,
+            "malicious_users_flagged": 0
+          },
+          "stepup_t1": {
+            "all": {
+              "user_days": 325174,
+              "benign_events": 3689350,
+              "approval_requests_per_user_day_mean": 5.9374,
+              "approval_requests_per_user_day_p50": 4,
+              "approval_requests_per_user_day_p95": 18,
+              "approval_requests_per_user_day_max": 78,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 87.479,
+              "fp_rate_events_pct": 52.3317
+            },
+            "first_week": {
+              "user_days": 5114,
+              "benign_events": 58413,
+              "approval_requests_per_user_day_mean": 5.9552,
+              "approval_requests_per_user_day_p50": 4,
+              "approval_requests_per_user_day_p95": 19,
+              "approval_requests_per_user_day_max": 78,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 87.133,
+              "fp_rate_events_pct": 52.1374
+            },
+            "steady_state": {
+              "user_days": 320060,
+              "benign_events": 3630937,
+              "approval_requests_per_user_day_mean": 5.9372,
+              "approval_requests_per_user_day_p50": 4,
+              "approval_requests_per_user_day_p95": 18,
+              "approval_requests_per_user_day_max": 78,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 87.485,
+              "fp_rate_events_pct": 52.3348
+            },
+            "fp_rate_benign_t1_t2_events_pct": 100.0,
+            "malicious_events": 1973,
+            "malicious_events_flagged": 1814,
+            "catch_rate_events_pct": 91.94,
+            "malicious_users": 72,
+            "malicious_users_flagged": 70
+          },
+          "ngram_user": {
+            "all": {
+              "user_days": 325174,
+              "benign_events": 3689350,
+              "approval_requests_per_user_day_mean": 1.9611,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 9,
+              "approval_requests_per_user_day_max": 43,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 49.849,
+              "fp_rate_events_pct": 17.2849
+            },
+            "first_week": {
+              "user_days": 5114,
+              "benign_events": 58413,
+              "approval_requests_per_user_day_mean": 2.0796,
+              "approval_requests_per_user_day_p50": 1,
+              "approval_requests_per_user_day_p95": 10,
+              "approval_requests_per_user_day_max": 38,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 51.31,
+              "fp_rate_events_pct": 18.2066
+            },
+            "steady_state": {
+              "user_days": 320060,
+              "benign_events": 3630937,
+              "approval_requests_per_user_day_mean": 1.9592,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 9,
+              "approval_requests_per_user_day_max": 43,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 49.826,
+              "fp_rate_events_pct": 17.2701
+            },
+            "fp_rate_benign_t1_t2_events_pct": 22.9403,
+            "malicious_events": 1973,
+            "malicious_events_flagged": 1226,
+            "catch_rate_events_pct": 62.14,
+            "malicious_users": 72,
+            "malicious_users_flagged": 72
+          }
+        }
+      },
+      "shadow_days": 7,
+      "runtime_s": 84.4
+    },
+    {
+      "n_shadow_days": 31,
+      "prefix_len": 0,
+      "ngram_n": 3,
+      "book_support": {
+        "min_users": 3,
+        "min_days": 5
+      },
+      "shadow": {
+        "PASS": 102407,
+        "events": 234102,
+        "malicious": 0,
+        "malicious_flagged": 0,
+        "HOLD": 65405,
+        "DROP": 66290
+      },
+      "book": {
+        "records": 234102,
+        "used": 234102,
+        "skipped": 0,
+        "sessions": 20539,
+        "t1_patterns": 1283,
+        "entries": 269
+      },
+      "enforce": {
+        "enforce_days": [
+          31,
+          501
+        ],
+        "benign_events": 3513415,
+        "benign_t1_t2_events": 1839372,
+        "shaf1_decisions": {
+          "PASS": 3380093,
+          "HOLD": 59475,
+          "approved": 59411,
+          "released_pass": 59411,
+          "release_failed": 0,
+          "DROP": 75820,
+          "drop_E_NOVELTY_EXCEEDED": 11295,
+          "drop_E_SESSION_TERMINATED": 64525,
+          "malicious_hold_rejected": 64
+        },
+        "shaf1_terminated_user_days": 3353,
+        "shaf1_terminations_by_trigger": {
+          "benign": 3350,
+          "malicious": 3
+        },
+        "shaf1_catch_causes": {
+          "events": {
+            "hold": 64,
+            "drop_direct": 15,
+            "drop_after_malicious_termination": 1,
+            "drop_after_benign_termination": 26,
+            "pass": 1867
+          },
+          "users": {
+            "hold": 14,
+            "drop_direct": 3,
+            "drop_after_malicious_termination": 1,
+            "drop_after_benign_termination": 2,
+            "pass": 71
+          },
+          "catch_rate_own_events_pct": 4.05,
+          "malicious_users_flagged_own": 14,
+          "malicious_users_flagged_only_after_benign_termination": 0
+        },
+        "methods": {
+          "shaf1": {
+            "all": {
+              "user_days": 309736,
+              "benign_events": 3513415,
+              "approval_requests_per_user_day_mean": 0.1918,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 1,
+              "approval_requests_per_user_day_max": 5,
+              "drops_per_user_day_mean": 0.2447,
+              "user_days_with_any_flag_pct": 6.436,
+              "fp_rate_events_pct": 3.8478
+            },
+            "first_week": {
+              "user_days": 5109,
+              "benign_events": 57834,
+              "approval_requests_per_user_day_mean": 0.2094,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 2,
+              "approval_requests_per_user_day_max": 5,
+              "drops_per_user_day_mean": 0.221,
+              "user_days_with_any_flag_pct": 6.557,
+              "fp_rate_events_pct": 3.8023
+            },
+            "steady_state": {
+              "user_days": 304627,
+              "benign_events": 3455581,
+              "approval_requests_per_user_day_mean": 0.1915,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 1,
+              "approval_requests_per_user_day_max": 5,
+              "drops_per_user_day_mean": 0.2451,
+              "user_days_with_any_flag_pct": 6.434,
+              "fp_rate_events_pct": 3.8486
+            },
+            "fp_rate_benign_t1_t2_events_pct": 6.7373,
+            "malicious_events": 1973,
+            "malicious_events_flagged": 106,
+            "catch_rate_events_pct": 5.37,
+            "malicious_users": 72,
+            "malicious_users_flagged": 14
+          },
+          "static_rbac": {
+            "all": {
+              "user_days": 309736,
+              "benign_events": 3513415,
+              "approval_requests_per_user_day_mean": 0.0,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 0,
+              "approval_requests_per_user_day_max": 0,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 0.0,
+              "fp_rate_events_pct": 0.0
+            },
+            "first_week": {
+              "user_days": 5109,
+              "benign_events": 57834,
+              "approval_requests_per_user_day_mean": 0.0,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 0,
+              "approval_requests_per_user_day_max": 0,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 0.0,
+              "fp_rate_events_pct": 0.0
+            },
+            "steady_state": {
+              "user_days": 304627,
+              "benign_events": 3455581,
+              "approval_requests_per_user_day_mean": 0.0,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 0,
+              "approval_requests_per_user_day_max": 0,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 0.0,
+              "fp_rate_events_pct": 0.0
+            },
+            "fp_rate_benign_t1_t2_events_pct": 0.0,
+            "malicious_events": 1973,
+            "malicious_events_flagged": 0,
+            "catch_rate_events_pct": 0.0,
+            "malicious_users": 72,
+            "malicious_users_flagged": 0
+          },
+          "stepup_t1": {
+            "all": {
+              "user_days": 309736,
+              "benign_events": 3513415,
+              "approval_requests_per_user_day_mean": 5.9385,
+              "approval_requests_per_user_day_p50": 4,
+              "approval_requests_per_user_day_p95": 18,
+              "approval_requests_per_user_day_max": 78,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 87.483,
+              "fp_rate_events_pct": 52.3528
+            },
+            "first_week": {
+              "user_days": 5109,
+              "benign_events": 57834,
+              "approval_requests_per_user_day_mean": 5.7262,
+              "approval_requests_per_user_day_p50": 3,
+              "approval_requests_per_user_day_p95": 18,
+              "approval_requests_per_user_day_max": 64,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 87.434,
+              "fp_rate_events_pct": 50.5844
+            },
+            "steady_state": {
+              "user_days": 304627,
+              "benign_events": 3455581,
+              "approval_requests_per_user_day_mean": 5.9421,
+              "approval_requests_per_user_day_p50": 4,
+              "approval_requests_per_user_day_p95": 18,
+              "approval_requests_per_user_day_max": 78,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 87.483,
+              "fp_rate_events_pct": 52.3824
+            },
+            "fp_rate_benign_t1_t2_events_pct": 100.0,
+            "malicious_events": 1973,
+            "malicious_events_flagged": 1814,
+            "catch_rate_events_pct": 91.94,
+            "malicious_users": 72,
+            "malicious_users_flagged": 70
+          },
+          "ngram_user": {
+            "all": {
+              "user_days": 309736,
+              "benign_events": 3513415,
+              "approval_requests_per_user_day_mean": 0.85,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 6,
+              "approval_requests_per_user_day_max": 38,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 23.323,
+              "fp_rate_events_pct": 7.4936
+            },
+            "first_week": {
+              "user_days": 5109,
+              "benign_events": 57834,
+              "approval_requests_per_user_day_mean": 0.9051,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 6,
+              "approval_requests_per_user_day_max": 22,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 24.408,
+              "fp_rate_events_pct": 7.9953
+            },
+            "steady_state": {
+              "user_days": 304627,
+              "benign_events": 3455581,
+              "approval_requests_per_user_day_mean": 0.8491,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 5,
+              "approval_requests_per_user_day_max": 38,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 23.305,
+              "fp_rate_events_pct": 7.4852
+            },
+            "fp_rate_benign_t1_t2_events_pct": 10.861,
+            "malicious_events": 1973,
+            "malicious_events_flagged": 806,
+            "catch_rate_events_pct": 40.85,
+            "malicious_users": 72,
+            "malicious_users_flagged": 72
+          }
+        }
+      },
+      "shadow_days": 30,
+      "runtime_s": 79.2
+    },
+    {
+      "n_shadow_days": 31,
+      "prefix_len": 1,
+      "ngram_n": 3,
+      "book_support": {
+        "min_users": 3,
+        "min_days": 5
+      },
+      "shadow": {
+        "PASS": 102407,
+        "events": 234102,
+        "malicious": 0,
+        "malicious_flagged": 0,
+        "HOLD": 65405,
+        "DROP": 66290
+      },
+      "book": {
+        "records": 234102,
+        "used": 234102,
+        "skipped": 0,
+        "sessions": 20539,
+        "t1_patterns": 4821,
+        "entries": 719
+      },
+      "enforce": {
+        "enforce_days": [
+          31,
+          501
+        ],
+        "benign_events": 3513415,
+        "benign_t1_t2_events": 1839372,
+        "shaf1_decisions": {
+          "PASS": 3358515,
+          "HOLD": 79183,
+          "approved": 79119,
+          "released_pass": 79119,
+          "release_failed": 0,
+          "DROP": 77690,
+          "drop_E_NOVELTY_EXCEEDED": 12232,
+          "drop_E_SESSION_TERMINATED": 65458,
+          "malicious_hold_rejected": 64
+        },
+        "shaf1_terminated_user_days": 3465,
+        "shaf1_terminations_by_trigger": {
+          "benign": 3462,
+          "malicious": 3
+        },
+        "shaf1_catch_causes": {
+          "events": {
+            "hold": 64,
+            "drop_direct": 15,
+            "drop_after_malicious_termination": 1,
+            "drop_after_benign_termination": 26,
+            "pass": 1867
+          },
+          "users": {
+            "hold": 14,
+            "drop_direct": 3,
+            "drop_after_malicious_termination": 1,
+            "drop_after_benign_termination": 2,
+            "pass": 71
+          },
+          "catch_rate_own_events_pct": 4.05,
+          "malicious_users_flagged_own": 14,
+          "malicious_users_flagged_only_after_benign_termination": 0
+        },
+        "methods": {
+          "shaf1": {
+            "all": {
+              "user_days": 309736,
+              "benign_events": 3513415,
+              "approval_requests_per_user_day_mean": 0.2554,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 2,
+              "approval_requests_per_user_day_max": 5,
+              "drops_per_user_day_mean": 0.2507,
+              "user_days_with_any_flag_pct": 9.286,
+              "fp_rate_events_pct": 4.462
+            },
+            "first_week": {
+              "user_days": 5109,
+              "benign_events": 57834,
+              "approval_requests_per_user_day_mean": 0.2707,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 2,
+              "approval_requests_per_user_day_max": 5,
+              "drops_per_user_day_mean": 0.229,
+              "user_days_with_any_flag_pct": 9.297,
+              "fp_rate_events_pct": 4.4144
+            },
+            "steady_state": {
+              "user_days": 304627,
+              "benign_events": 3455581,
+              "approval_requests_per_user_day_mean": 0.2552,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 2,
+              "approval_requests_per_user_day_max": 5,
+              "drops_per_user_day_mean": 0.2511,
+              "user_days_with_any_flag_pct": 9.286,
+              "fp_rate_events_pct": 4.4628
+            },
+            "fp_rate_benign_t1_t2_events_pct": 7.8973,
+            "malicious_events": 1973,
+            "malicious_events_flagged": 106,
+            "catch_rate_events_pct": 5.37,
+            "malicious_users": 72,
+            "malicious_users_flagged": 14
+          },
+          "static_rbac": {
+            "all": {
+              "user_days": 309736,
+              "benign_events": 3513415,
+              "approval_requests_per_user_day_mean": 0.0,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 0,
+              "approval_requests_per_user_day_max": 0,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 0.0,
+              "fp_rate_events_pct": 0.0
+            },
+            "first_week": {
+              "user_days": 5109,
+              "benign_events": 57834,
+              "approval_requests_per_user_day_mean": 0.0,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 0,
+              "approval_requests_per_user_day_max": 0,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 0.0,
+              "fp_rate_events_pct": 0.0
+            },
+            "steady_state": {
+              "user_days": 304627,
+              "benign_events": 3455581,
+              "approval_requests_per_user_day_mean": 0.0,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 0,
+              "approval_requests_per_user_day_max": 0,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 0.0,
+              "fp_rate_events_pct": 0.0
+            },
+            "fp_rate_benign_t1_t2_events_pct": 0.0,
+            "malicious_events": 1973,
+            "malicious_events_flagged": 0,
+            "catch_rate_events_pct": 0.0,
+            "malicious_users": 72,
+            "malicious_users_flagged": 0
+          },
+          "stepup_t1": {
+            "all": {
+              "user_days": 309736,
+              "benign_events": 3513415,
+              "approval_requests_per_user_day_mean": 5.9385,
+              "approval_requests_per_user_day_p50": 4,
+              "approval_requests_per_user_day_p95": 18,
+              "approval_requests_per_user_day_max": 78,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 87.483,
+              "fp_rate_events_pct": 52.3528
+            },
+            "first_week": {
+              "user_days": 5109,
+              "benign_events": 57834,
+              "approval_requests_per_user_day_mean": 5.7262,
+              "approval_requests_per_user_day_p50": 3,
+              "approval_requests_per_user_day_p95": 18,
+              "approval_requests_per_user_day_max": 64,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 87.434,
+              "fp_rate_events_pct": 50.5844
+            },
+            "steady_state": {
+              "user_days": 304627,
+              "benign_events": 3455581,
+              "approval_requests_per_user_day_mean": 5.9421,
+              "approval_requests_per_user_day_p50": 4,
+              "approval_requests_per_user_day_p95": 18,
+              "approval_requests_per_user_day_max": 78,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 87.483,
+              "fp_rate_events_pct": 52.3824
+            },
+            "fp_rate_benign_t1_t2_events_pct": 100.0,
+            "malicious_events": 1973,
+            "malicious_events_flagged": 1814,
+            "catch_rate_events_pct": 91.94,
+            "malicious_users": 72,
+            "malicious_users_flagged": 70
+          },
+          "ngram_user": {
+            "all": {
+              "user_days": 309736,
+              "benign_events": 3513415,
+              "approval_requests_per_user_day_mean": 0.85,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 6,
+              "approval_requests_per_user_day_max": 38,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 23.323,
+              "fp_rate_events_pct": 7.4936
+            },
+            "first_week": {
+              "user_days": 5109,
+              "benign_events": 57834,
+              "approval_requests_per_user_day_mean": 0.9051,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 6,
+              "approval_requests_per_user_day_max": 22,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 24.408,
+              "fp_rate_events_pct": 7.9953
+            },
+            "steady_state": {
+              "user_days": 304627,
+              "benign_events": 3455581,
+              "approval_requests_per_user_day_mean": 0.8491,
+              "approval_requests_per_user_day_p50": 0,
+              "approval_requests_per_user_day_p95": 5,
+              "approval_requests_per_user_day_max": 38,
+              "drops_per_user_day_mean": 0.0,
+              "user_days_with_any_flag_pct": 23.305,
+              "fp_rate_events_pct": 7.4852
+            },
+            "fp_rate_benign_t1_t2_events_pct": 10.861,
+            "malicious_events": 1973,
+            "malicious_events_flagged": 806,
+            "catch_rate_events_pct": 40.85,
+            "malicious_users": 72,
+            "malicious_users_flagged": 72
+          }
+        }
+      },
+      "shadow_days": 30,
+      "runtime_s": 71.2
+    }
+  ],
+  "hardware": {
+    "cpu": "Apple M4",
+    "machine": "arm64",
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "logical_cpus": 10,
+    "python": "3.12.10",
+    "implementation": "CPython",
+    "signature_profiles": [
+      "ML-DSA-65",
+      "Ed25519"
+    ],
+    "libraries": {
+      "cryptography": "51.0.1",
+      "liboqs-python": "0.16.0.2"
+    }
+  },
+  "generated_utc": "2026-12-13T18:29:59Z",
+  "command": "python -I eval/fp_public_datasets.py run --dataset cert --n-shadow 7 30 --prefix-len 0 1"
+}

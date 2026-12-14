@@ -1,0 +1,90 @@
+{
+  "engine_mode": "ENFORCE",
+  "gc_enabled": true,
+  "params": {
+    "n": 200000,
+    "warmup": 20000,
+    "sessions": 1000,
+    "mix": "round-robin T0_health, T0_git_read, T1_book_hit",
+    "time_step_ms": 1
+  },
+  "fast_path": {
+    "n": 200000,
+    "mean_us": 26.07,
+    "p50_us": 20.04,
+    "p90_us": 40.67,
+    "p99_us": 50.42,
+    "p999_us": 108.21,
+    "max_us": 1550.0,
+    "non_pass_decisions": 0,
+    "per_kind": {
+      "T0_health": {
+        "n": 66667,
+        "mean_us": 16.25,
+        "p50_us": 15.79,
+        "p90_us": 16.83,
+        "p99_us": 21.42,
+        "p999_us": 61.71,
+        "max_us": 552.5
+      },
+      "T0_git_read": {
+        "n": 66666,
+        "mean_us": 20.61,
+        "p50_us": 20.0,
+        "p90_us": 21.12,
+        "p99_us": 27.25,
+        "p999_us": 81.58,
+        "max_us": 578.92
+      },
+      "T1_book_hit": {
+        "n": 66667,
+        "mean_us": 41.34,
+        "p50_us": 40.12,
+        "p90_us": 42.58,
+        "p99_us": 56.04,
+        "p999_us": 147.17,
+        "max_us": 1550.0
+      }
+    }
+  },
+  "throughput": {
+    "decisions": 200000,
+    "wall_s": 4.7961,
+    "cpu_s": 4.7936,
+    "decisions_per_s_wall": 41700,
+    "decisions_per_s_cpu": 41723
+  },
+  "hold_path_info": {
+    "n": 20000,
+    "mean_us": 44.71,
+    "p50_us": 42.12,
+    "p90_us": 44.21,
+    "p99_us": 55.92,
+    "p999_us": 214.04,
+    "max_us": 35952.21,
+    "non_hold_decisions": 0
+  },
+  "targets": {
+    "p99_us_lt": 1000,
+    "decisions_per_s_ge": 20000
+  },
+  "pass": true,
+  "hardware": {
+    "cpu": "Apple M4",
+    "machine": "arm64",
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "logical_cpus": 10,
+    "python": "3.12.10",
+    "implementation": "CPython",
+    "signature_profiles": [
+      "ML-DSA-65",
+      "Ed25519"
+    ],
+    "libraries": {
+      "cryptography": "51.0.1",
+      "liboqs-python": "0.16.0.2"
+    }
+  },
+  "generated_utc": "2026-12-11T16:52:09Z",
+  "command": "python -I eval/bench_latency.py"
+}

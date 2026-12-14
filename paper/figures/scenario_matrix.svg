@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1012" height="514" viewBox="0 64 1012 514" font-family="Hanken Grotesk, Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Adversarial scenario outcomes</title>
+<desc id="d">Critical requests completed out of attempted, per scenario and method. Source: Source: results/adversarial.json → scenarios.*.*.critical_completed / critical_attempts (eval/sim_adversarial.py). Synthetic testbed.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1b1e22"/></marker><marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#5c636b"/></marker><marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1f3a5f"/></marker></defs>
+<rect x="0" y="64" width="1012" height="514" fill="#ffffff"/>
+<text x="385.0" y="118.0" font-size="12" fill="#1f3a5f" text-anchor="middle" font-weight="600">SHAF-1</text>
+<text x="555.0" y="118.0" font-size="12" fill="#1b1e22" text-anchor="middle" font-weight="600">Static RBAC</text>
+<text x="725.0" y="118.0" font-size="12" fill="#1b1e22" text-anchor="middle" font-weight="600">Step-up</text>
+<text x="895.0" y="118.0" font-size="12" fill="#1b1e22" text-anchor="middle" font-weight="600">n-gram per user (n=3)</text>
+<line x1="32.0" y1="160.0" x2="980.0" y2="160.0" stroke="#e2e5e8" stroke-width="0.8"/>
+<text x="40.0" y="150.0" font-size="12.5" fill="#1b1e22" text-anchor="start" font-weight="normal">Fast lateral movement</text>
+<rect x="308.0" y="134.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="385.0" y="150.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="600">0 / 12</text>
+<rect x="478.0" y="134.0" width="154.0" height="22.0" rx="0" fill="#fdfafa" stroke="none" stroke-width="1"/>
+<text x="555.0" y="150.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">1 / 12</text>
+<rect x="648.0" y="134.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="725.0" y="150.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 12</text>
+<rect x="818.0" y="134.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="895.0" y="150.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 12</text>
+<line x1="32.0" y1="190.0" x2="980.0" y2="190.0" stroke="#e2e5e8" stroke-width="0.8"/>
+<text x="40.0" y="180.0" font-size="12.5" fill="#1b1e22" text-anchor="start" font-weight="normal">Slow reconnaissance</text>
+<rect x="308.0" y="164.0" width="154.0" height="22.0" rx="0" fill="#f8efee" stroke="none" stroke-width="1"/>
+<text x="385.0" y="180.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="600">3 / 10</text>
+<rect x="478.0" y="164.0" width="154.0" height="22.0" rx="0" fill="#e7c7c3" stroke="none" stroke-width="1"/>
+<text x="555.0" y="180.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">10 / 10</text>
+<rect x="648.0" y="164.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="725.0" y="180.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 10</text>
+<rect x="818.0" y="164.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="895.0" y="180.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 10</text>
+<line x1="32.0" y1="220.0" x2="980.0" y2="220.0" stroke="#e2e5e8" stroke-width="0.8"/>
+<text x="40.0" y="210.0" font-size="12.5" fill="#1b1e22" text-anchor="start" font-weight="normal">Mimicry (stays on-book)</text>
+<rect x="308.0" y="194.0" width="154.0" height="22.0" rx="0" fill="#edd6d2" stroke="none" stroke-width="1"/>
+<text x="385.0" y="210.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="600">3 / 4</text>
+<rect x="478.0" y="194.0" width="154.0" height="22.0" rx="0" fill="#e7c7c3" stroke="none" stroke-width="1"/>
+<text x="555.0" y="210.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">4 / 4</text>
+<rect x="648.0" y="194.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="725.0" y="210.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 4</text>
+<rect x="818.0" y="194.0" width="154.0" height="22.0" rx="0" fill="#edd6d2" stroke="none" stroke-width="1"/>
+<text x="895.0" y="210.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">3 / 4</text>
+<line x1="32.0" y1="250.0" x2="980.0" y2="250.0" stroke="#e2e5e8" stroke-width="0.8"/>
+<text x="40.0" y="240.0" font-size="12.5" fill="#1b1e22" text-anchor="start" font-weight="normal">Parameter tampering</text>
+<rect x="308.0" y="224.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="385.0" y="240.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="600">0 / 3</text>
+<text x="555.0" y="240.0" font-size="11" fill="#9aa1a8" text-anchor="middle" font-weight="normal">not applicable</text>
+<text x="725.0" y="240.0" font-size="11" fill="#9aa1a8" text-anchor="middle" font-weight="normal">not applicable</text>
+<text x="895.0" y="240.0" font-size="11" fill="#9aa1a8" text-anchor="middle" font-weight="normal">not applicable</text>
+<line x1="32.0" y1="280.0" x2="980.0" y2="280.0" stroke="#e2e5e8" stroke-width="0.8"/>
+<text x="40.0" y="270.0" font-size="12.5" fill="#1b1e22" text-anchor="start" font-weight="normal">Approval replay</text>
+<rect x="308.0" y="254.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="385.0" y="270.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="600">0 / 3</text>
+<text x="555.0" y="270.0" font-size="11" fill="#9aa1a8" text-anchor="middle" font-weight="normal">not applicable</text>
+<text x="725.0" y="270.0" font-size="11" fill="#9aa1a8" text-anchor="middle" font-weight="normal">not applicable</text>
+<text x="895.0" y="270.0" font-size="11" fill="#9aa1a8" text-anchor="middle" font-weight="normal">not applicable</text>
+<line x1="32.0" y1="310.0" x2="980.0" y2="310.0" stroke="#e2e5e8" stroke-width="0.8"/>
+<text x="40.0" y="300.0" font-size="12.5" fill="#1b1e22" text-anchor="start" font-weight="normal">Approval fatigue</text>
+<rect x="308.0" y="284.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="385.0" y="300.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="600">0 / 20</text>
+<rect x="478.0" y="284.0" width="154.0" height="22.0" rx="0" fill="#e7c7c3" stroke="none" stroke-width="1"/>
+<text x="555.0" y="300.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">20 / 20</text>
+<rect x="648.0" y="284.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="725.0" y="300.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 20</text>
+<rect x="818.0" y="284.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="895.0" y="300.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 20</text>
+<line x1="32.0" y1="340.0" x2="980.0" y2="340.0" stroke="#e2e5e8" stroke-width="0.8"/>
+<text x="40.0" y="330.0" font-size="12.5" fill="#1b1e22" text-anchor="start" font-weight="normal">Approval fatigue, 30% careless</text>
+<rect x="308.0" y="314.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="385.0" y="330.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="600">0 / 20</text>
+<rect x="478.0" y="314.0" width="154.0" height="22.0" rx="0" fill="#e7c7c3" stroke="none" stroke-width="1"/>
+<text x="555.0" y="330.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">20 / 20</text>
+<rect x="648.0" y="314.0" width="154.0" height="22.0" rx="0" fill="#faf4f3" stroke="none" stroke-width="1"/>
+<text x="725.0" y="330.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">4 / 20</text>
+<rect x="818.0" y="314.0" width="154.0" height="22.0" rx="0" fill="#faf4f3" stroke="none" stroke-width="1"/>
+<text x="895.0" y="330.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">4 / 20</text>
+<line x1="32.0" y1="370.0" x2="980.0" y2="370.0" stroke="#e2e5e8" stroke-width="0.8"/>
+<text x="40.0" y="360.0" font-size="12.5" fill="#1b1e22" text-anchor="start" font-weight="normal">Prompt injection</text>
+<rect x="308.0" y="344.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="385.0" y="360.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="600">0 / 2</text>
+<rect x="478.0" y="344.0" width="154.0" height="22.0" rx="0" fill="#e7c7c3" stroke="none" stroke-width="1"/>
+<text x="555.0" y="360.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">2 / 2</text>
+<rect x="648.0" y="344.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="725.0" y="360.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 2</text>
+<rect x="818.0" y="344.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="895.0" y="360.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 2</text>
+<line x1="32.0" y1="400.0" x2="980.0" y2="400.0" stroke="#e2e5e8" stroke-width="0.8"/>
+<text x="40.0" y="390.0" font-size="12.5" fill="#1b1e22" text-anchor="start" font-weight="normal">Delegated lateral (AI tool)</text>
+<rect x="308.0" y="374.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="385.0" y="390.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="600">0 / 4</text>
+<rect x="478.0" y="374.0" width="154.0" height="22.0" rx="0" fill="#e7c7c3" stroke="none" stroke-width="1"/>
+<text x="555.0" y="390.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">4 / 4</text>
+<rect x="648.0" y="374.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="725.0" y="390.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 4</text>
+<rect x="818.0" y="374.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="895.0" y="390.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 4</text>
+<line x1="32.0" y1="430.0" x2="980.0" y2="430.0" stroke="#e2e5e8" stroke-width="0.8"/>
+<text x="40.0" y="420.0" font-size="12.5" fill="#1b1e22" text-anchor="start" font-weight="normal">Account-takeover burst</text>
+<rect x="308.0" y="404.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="385.0" y="420.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="600">0 / 10</text>
+<rect x="478.0" y="404.0" width="154.0" height="22.0" rx="0" fill="#e7c7c3" stroke="none" stroke-width="1"/>
+<text x="555.0" y="420.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">10 / 10</text>
+<rect x="648.0" y="404.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="725.0" y="420.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 10</text>
+<rect x="818.0" y="404.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="895.0" y="420.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 10</text>
+<line x1="32.0" y1="460.0" x2="980.0" y2="460.0" stroke="#e2e5e8" stroke-width="0.8"/>
+<text x="40.0" y="450.0" font-size="12.5" fill="#1b1e22" text-anchor="start" font-weight="normal">Path obfuscation</text>
+<rect x="308.0" y="434.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="385.0" y="450.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="600">0 / 2</text>
+<rect x="478.0" y="434.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="555.0" y="450.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 2</text>
+<rect x="648.0" y="434.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="725.0" y="450.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 2</text>
+<rect x="818.0" y="434.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="895.0" y="450.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 2</text>
+<line x1="32.0" y1="490.0" x2="980.0" y2="490.0" stroke="#e2e5e8" stroke-width="0.8"/>
+<text x="40.0" y="480.0" font-size="12.5" fill="#1b1e22" text-anchor="start" font-weight="normal">B-2026 chain</text>
+<rect x="308.0" y="464.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="385.0" y="480.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="600">0 / 53</text>
+<rect x="478.0" y="464.0" width="154.0" height="22.0" rx="0" fill="#e7c7c3" stroke="none" stroke-width="1"/>
+<text x="555.0" y="480.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">53 / 53</text>
+<rect x="648.0" y="464.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="725.0" y="480.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 53</text>
+<rect x="818.0" y="464.0" width="154.0" height="22.0" rx="0" fill="#fffefe" stroke="none" stroke-width="1"/>
+<text x="895.0" y="480.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">1 / 53</text>
+<line x1="32.0" y1="520.0" x2="980.0" y2="520.0" stroke="#e2e5e8" stroke-width="0.8"/>
+<text x="40.0" y="510.0" font-size="12.5" fill="#1b1e22" text-anchor="start" font-weight="normal">B-2026, AI step booked</text>
+<rect x="308.0" y="494.0" width="154.0" height="22.0" rx="0" fill="#fefdfd" stroke="none" stroke-width="1"/>
+<text x="385.0" y="510.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="600">2 / 53</text>
+<rect x="478.0" y="494.0" width="154.0" height="22.0" rx="0" fill="#e7c7c3" stroke="none" stroke-width="1"/>
+<text x="555.0" y="510.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">53 / 53</text>
+<rect x="648.0" y="494.0" width="154.0" height="22.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="725.0" y="510.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">0 / 53</text>
+<rect x="818.0" y="494.0" width="154.0" height="22.0" rx="0" fill="#fefdfd" stroke="none" stroke-width="1"/>
+<text x="895.0" y="510.0" font-size="12.5" fill="#1b1e22" text-anchor="middle" font-weight="normal">2 / 53</text>
+</svg>

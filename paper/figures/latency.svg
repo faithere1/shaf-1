@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="392" viewBox="0 64 1000 392" font-family="Hanken Grotesk, Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Decision latency</title>
+<desc id="d">Median, 95th and 99th percentile latency in microseconds per path. Source: Source: results/latency.json (eval/latency.py). 1 ms = 1,000 µs. Python reference implementation, loopback HTTP.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1b1e22"/></marker><marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#5c636b"/></marker><marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1f3a5f"/></marker></defs>
+<rect x="0" y="64" width="1000" height="392" fill="#ffffff"/>
+<line x1="320.0" y1="102.0" x2="320.0" y2="412.0" stroke="#e2e5e8" stroke-width="1"/>
+<text x="320.0" y="428.0" font-size="11" fill="#5c636b" text-anchor="middle" font-weight="normal">0</text>
+<line x1="436.0" y1="102.0" x2="436.0" y2="412.0" stroke="#e2e5e8" stroke-width="1"/>
+<text x="436.0" y="428.0" font-size="11" fill="#5c636b" text-anchor="middle" font-weight="normal">100</text>
+<line x1="552.0" y1="102.0" x2="552.0" y2="412.0" stroke="#e2e5e8" stroke-width="1"/>
+<text x="552.0" y="428.0" font-size="11" fill="#5c636b" text-anchor="middle" font-weight="normal">200</text>
+<line x1="668.0" y1="102.0" x2="668.0" y2="412.0" stroke="#e2e5e8" stroke-width="1"/>
+<text x="668.0" y="428.0" font-size="11" fill="#5c636b" text-anchor="middle" font-weight="normal">300</text>
+<line x1="784.0" y1="102.0" x2="784.0" y2="412.0" stroke="#e2e5e8" stroke-width="1"/>
+<text x="784.0" y="428.0" font-size="11" fill="#5c636b" text-anchor="middle" font-weight="normal">400</text>
+<line x1="900.0" y1="102.0" x2="900.0" y2="412.0" stroke="#e2e5e8" stroke-width="1"/>
+<text x="900.0" y="428.0" font-size="11" fill="#5c636b" text-anchor="middle" font-weight="normal">500</text>
+<text x="32.0" y="132.0" font-size="13" fill="#1b1e22" text-anchor="start" font-weight="600">Engine only (in process)</text>
+<text x="310.0" y="119.0" font-size="11" fill="#5c636b" text-anchor="end" font-weight="normal">median</text>
+<rect x="320.0" y="108.0" width="40.2" height="13.0" rx="0" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<text x="366.2" y="119.0" font-size="11" fill="#1b1e22" text-anchor="start" font-weight="normal">35 µs</text>
+<text x="310.0" y="135.0" font-size="11" fill="#5c636b" text-anchor="end" font-weight="normal">p95</text>
+<rect x="320.0" y="124.0" width="57.2" height="13.0" rx="0" fill="#6d82a0" stroke="none" stroke-width="1"/>
+<text x="383.2" y="135.0" font-size="11" fill="#1b1e22" text-anchor="start" font-weight="normal">49 µs</text>
+<text x="310.0" y="151.0" font-size="11" fill="#5c636b" text-anchor="end" font-weight="normal">p99</text>
+<rect x="320.0" y="140.0" width="68.3" height="13.0" rx="0" fill="#b7c2d1" stroke="none" stroke-width="1"/>
+<text x="394.3" y="151.0" font-size="11" fill="#1b1e22" text-anchor="start" font-weight="normal">59 µs</text>
+<text x="32.0" y="204.0" font-size="13" fill="#1b1e22" text-anchor="start" font-weight="600">HTTP to backend, no sentry</text>
+<text x="310.0" y="191.0" font-size="11" fill="#5c636b" text-anchor="end" font-weight="normal">median</text>
+<rect x="320.0" y="180.0" width="90.2" height="13.0" rx="0" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<text x="416.2" y="191.0" font-size="11" fill="#1b1e22" text-anchor="start" font-weight="normal">78 µs</text>
+<text x="310.0" y="207.0" font-size="11" fill="#5c636b" text-anchor="end" font-weight="normal">p95</text>
+<rect x="320.0" y="196.0" width="102.8" height="13.0" rx="0" fill="#6d82a0" stroke="none" stroke-width="1"/>
+<text x="428.8" y="207.0" font-size="11" fill="#1b1e22" text-anchor="start" font-weight="normal">89 µs</text>
+<text x="310.0" y="223.0" font-size="11" fill="#5c636b" text-anchor="end" font-weight="normal">p99</text>
+<rect x="320.0" y="212.0" width="152.2" height="13.0" rx="0" fill="#b7c2d1" stroke="none" stroke-width="1"/>
+<text x="478.2" y="223.0" font-size="11" fill="#1b1e22" text-anchor="start" font-weight="normal">131 µs</text>
+<text x="32.0" y="276.0" font-size="13" fill="#1b1e22" text-anchor="start" font-weight="600">Sentry, nginx auth_request check</text>
+<text x="310.0" y="263.0" font-size="11" fill="#5c636b" text-anchor="end" font-weight="normal">median</text>
+<rect x="320.0" y="252.0" width="165.7" height="13.0" rx="0" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<text x="491.7" y="263.0" font-size="11" fill="#1b1e22" text-anchor="start" font-weight="normal">143 µs</text>
+<text x="310.0" y="279.0" font-size="11" fill="#5c636b" text-anchor="end" font-weight="normal">p95</text>
+<rect x="320.0" y="268.0" width="219.6" height="13.0" rx="0" fill="#6d82a0" stroke="none" stroke-width="1"/>
+<text x="545.6" y="279.0" font-size="11" fill="#1b1e22" text-anchor="start" font-weight="normal">189 µs</text>
+<text x="310.0" y="295.0" font-size="11" fill="#5c636b" text-anchor="end" font-weight="normal">p99</text>
+<rect x="320.0" y="284.0" width="365.5" height="13.0" rx="0" fill="#b7c2d1" stroke="none" stroke-width="1"/>
+<text x="691.5" y="295.0" font-size="11" fill="#1b1e22" text-anchor="start" font-weight="normal">315 µs</text>
+<text x="32.0" y="348.0" font-size="13" fill="#1b1e22" text-anchor="start" font-weight="600">Sentry, proxy mode</text>
+<text x="310.0" y="335.0" font-size="11" fill="#5c636b" text-anchor="end" font-weight="normal">median</text>
+<rect x="320.0" y="324.0" width="258.8" height="13.0" rx="0" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<text x="584.8" y="335.0" font-size="11" fill="#1b1e22" text-anchor="start" font-weight="normal">223 µs</text>
+<text x="310.0" y="351.0" font-size="11" fill="#5c636b" text-anchor="end" font-weight="normal">p95</text>
+<rect x="320.0" y="340.0" width="315.6" height="13.0" rx="0" fill="#6d82a0" stroke="none" stroke-width="1"/>
+<text x="641.6" y="351.0" font-size="11" fill="#1b1e22" text-anchor="start" font-weight="normal">272 µs</text>
+<text x="310.0" y="367.0" font-size="11" fill="#5c636b" text-anchor="end" font-weight="normal">p99</text>
+<rect x="320.0" y="356.0" width="553.9" height="13.0" rx="0" fill="#b7c2d1" stroke="none" stroke-width="1"/>
+<text x="879.9" y="367.0" font-size="11" fill="#1b1e22" text-anchor="start" font-weight="normal">478 µs</text>
+<text x="610.0" y="446.0" font-size="12" fill="#5c636b" text-anchor="middle" font-weight="normal">microseconds</text>
+</svg>

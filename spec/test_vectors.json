@@ -1,0 +1,2012 @@
+{
+  "spec": "SHAF-1 v0.1 (spec/SHAF-1-v0.1.md)",
+  "generator": "tools/gen_vectors.py",
+  "notes": [
+    "All hex is lower case. Logical timestamps are integer milliseconds.",
+    "Values marked TEST_ONLY are fixed test material and MUST NOT be used in production.",
+    "relation: all_equal / all_distinct is asserted over the variants' sha3_256 values."
+  ],
+  "vectors": [
+    {
+      "id": "V01",
+      "type": "move_grammar",
+      "description": "32-character component is accepted (upper bound).",
+      "input": {
+        "move": "app:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:read"
+      },
+      "expected": {
+        "valid": true,
+        "bytes_hex": "6170703a61616161616161616161616161616161616161616161616161616161616161613a72656164"
+      }
+    },
+    {
+      "id": "V02",
+      "type": "move_grammar",
+      "description": "33-character component is rejected.",
+      "input": {
+        "move": "app:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:read"
+      },
+      "expected": {
+        "valid": false,
+        "error": "E_GRAMMAR"
+      }
+    },
+    {
+      "id": "V03a",
+      "type": "move_grammar",
+      "description": "'|' inside a component is rejected.",
+      "input": {
+        "move": "app:git|admin:read"
+      },
+      "expected": {
+        "valid": false,
+        "error": "E_GRAMMAR"
+      }
+    },
+    {
+      "id": "V03b",
+      "type": "move_grammar",
+      "description": "Space inside a component is rejected (no trimming).",
+      "input": {
+        "move": "app:git :read"
+      },
+      "expected": {
+        "valid": false,
+        "error": "E_GRAMMAR"
+      }
+    },
+    {
+      "id": "V03c",
+      "type": "move_grammar",
+      "description": "Upper case is rejected (no lower-casing).",
+      "input": {
+        "move": "app:Git:read"
+      },
+      "expected": {
+        "valid": false,
+        "error": "E_GRAMMAR"
+      }
+    },
+    {
+      "id": "V03d",
+      "type": "move_grammar",
+      "description": "Homoglyph: CYRILLIC SMALL LETTER A (U+0430) is rejected.",
+      "input": {
+        "move": "\u0430pp:git:read"
+      },
+      "expected": {
+        "valid": false,
+        "error": "E_GRAMMAR"
+      }
+    },
+    {
+      "id": "V03e",
+      "type": "move_grammar",
+      "description": "Empty component is rejected.",
+      "input": {
+        "move": "app::read"
+      },
+      "expected": {
+        "valid": false,
+        "error": "E_GRAMMAR"
+      }
+    },
+    {
+      "id": "V04a",
+      "type": "move_grammar",
+      "description": "Missing ':' (two components) is rejected.",
+      "input": {
+        "move": "app:git"
+      },
+      "expected": {
+        "valid": false,
+        "error": "E_GRAMMAR"
+      }
+    },
+    {
+      "id": "V04b",
+      "type": "move_grammar",
+      "description": "Extra ':' (four components) is rejected.",
+      "input": {
+        "move": "app:git:read:x"
+      },
+      "expected": {
+        "valid": false,
+        "error": "E_GRAMMAR"
+      }
+    },
+    {
+      "id": "V05",
+      "type": "state_digest",
+      "description": "Empty session: R = {}, C = [].",
+      "input": {
+        "variants": [
+          {
+            "actor_class": "dev",
+            "ttl_r_ms": 1800000,
+            "w": 4,
+            "max_r": 64,
+            "ops": [],
+            "t_eval": 1000
+          }
+        ]
+      },
+      "expected": {
+        "variants": [
+          {
+            "R_sorted": [],
+            "C": [],
+            "bytes_hex": "534841462d313a53544154453a763100000364657600000000",
+            "sha3_256": "cd255e12a0c65f96aa928a008b39153ed2e8cfb4ed374237177fc1e56c0f6297"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V06",
+      "type": "state_digest",
+      "description": "Transposition: the same three T0 moves in three orders give one digest.",
+      "input": {
+        "variants": [
+          {
+            "actor_class": "dev",
+            "ttl_r_ms": 1800000,
+            "w": 4,
+            "max_r": 64,
+            "ops": [
+              {
+                "t": 1000,
+                "move": "app:git:read",
+                "tier": "T0"
+              },
+              {
+                "t": 1010,
+                "move": "app:wiki:read",
+                "tier": "T0"
+              },
+              {
+                "t": 1020,
+                "move": "app:ci:status",
+                "tier": "T0"
+              }
+            ],
+            "t_eval": 2000
+          },
+          {
+            "actor_class": "dev",
+            "ttl_r_ms": 1800000,
+            "w": 4,
+            "max_r": 64,
+            "ops": [
+              {
+                "t": 1000,
+                "move": "app:ci:status",
+                "tier": "T0"
+              },
+              {
+                "t": 1010,
+                "move": "app:git:read",
+                "tier": "T0"
+              },
+              {
+                "t": 1020,
+                "move": "app:wiki:read",
+                "tier": "T0"
+              }
+            ],
+            "t_eval": 2000
+          },
+          {
+            "actor_class": "dev",
+            "ttl_r_ms": 1800000,
+            "w": 4,
+            "max_r": 64,
+            "ops": [
+              {
+                "t": 1000,
+                "move": "app:wiki:read",
+                "tier": "T0"
+              },
+              {
+                "t": 1010,
+                "move": "app:ci:status",
+                "tier": "T0"
+              },
+              {
+                "t": 1020,
+                "move": "app:git:read",
+                "tier": "T0"
+              }
+            ],
+            "t_eval": 2000
+          }
+        ]
+      },
+      "expected": {
+        "variants": [
+          {
+            "R_sorted": [
+              "app:ci:status",
+              "app:git:read",
+              "app:wiki:read"
+            ],
+            "C": [],
+            "bytes_hex": "534841462d313a53544154453a76310000036465760003000d6170703a63693a737461747573000c6170703a6769743a72656164000d6170703a77696b693a726561640000",
+            "sha3_256": "25d39939f1be449ce73eeae6d50e3f3c06f3b7c8366f6819538f6133828b7189"
+          },
+          {
+            "R_sorted": [
+              "app:ci:status",
+              "app:git:read",
+              "app:wiki:read"
+            ],
+            "C": [],
+            "bytes_hex": "534841462d313a53544154453a76310000036465760003000d6170703a63693a737461747573000c6170703a6769743a72656164000d6170703a77696b693a726561640000",
+            "sha3_256": "25d39939f1be449ce73eeae6d50e3f3c06f3b7c8366f6819538f6133828b7189"
+          },
+          {
+            "R_sorted": [
+              "app:ci:status",
+              "app:git:read",
+              "app:wiki:read"
+            ],
+            "C": [],
+            "bytes_hex": "534841462d313a53544154453a76310000036465760003000d6170703a63693a737461747573000c6170703a6769743a72656164000d6170703a77696b693a726561640000",
+            "sha3_256": "25d39939f1be449ce73eeae6d50e3f3c06f3b7c8366f6819538f6133828b7189"
+          }
+        ]
+      },
+      "relation": "all_equal"
+    },
+    {
+      "id": "V07",
+      "type": "state_digest",
+      "description": "Idempotency: one T0 move five times equals the move once.",
+      "input": {
+        "variants": [
+          {
+            "actor_class": "dev",
+            "ttl_r_ms": 1800000,
+            "w": 4,
+            "max_r": 64,
+            "ops": [
+              {
+                "t": 1000,
+                "move": "app:git:read",
+                "tier": "T0"
+              },
+              {
+                "t": 1010,
+                "move": "app:git:read",
+                "tier": "T0"
+              },
+              {
+                "t": 1020,
+                "move": "app:git:read",
+                "tier": "T0"
+              },
+              {
+                "t": 1030,
+                "move": "app:git:read",
+                "tier": "T0"
+              },
+              {
+                "t": 1040,
+                "move": "app:git:read",
+                "tier": "T0"
+              }
+            ],
+            "t_eval": 2000
+          },
+          {
+            "actor_class": "dev",
+            "ttl_r_ms": 1800000,
+            "w": 4,
+            "max_r": 64,
+            "ops": [
+              {
+                "t": 1000,
+                "move": "app:git:read",
+                "tier": "T0"
+              }
+            ],
+            "t_eval": 2000
+          }
+        ]
+      },
+      "expected": {
+        "variants": [
+          {
+            "R_sorted": [
+              "app:git:read"
+            ],
+            "C": [],
+            "bytes_hex": "534841462d313a53544154453a76310000036465760001000c6170703a6769743a726561640000",
+            "sha3_256": "fb0d6ec11bb6726871eb099d1f7676ef5ba93f145dd47073515de6ebb121eb28"
+          },
+          {
+            "R_sorted": [
+              "app:git:read"
+            ],
+            "C": [],
+            "bytes_hex": "534841462d313a53544154453a76310000036465760001000c6170703a6769743a726561640000",
+            "sha3_256": "fb0d6ec11bb6726871eb099d1f7676ef5ba93f145dd47073515de6ebb121eb28"
+          }
+        ]
+      },
+      "relation": "all_equal"
+    },
+    {
+      "id": "V08",
+      "type": "state_digest",
+      "description": "Order sensitivity: C = [A, B] and C = [B, A] differ.",
+      "input": {
+        "variants": [
+          {
+            "actor_class": "dev",
+            "ttl_r_ms": 1800000,
+            "w": 4,
+            "max_r": 64,
+            "ops": [
+              {
+                "t": 1000,
+                "move": "app:ci:deploy",
+                "tier": "T1"
+              },
+              {
+                "t": 1010,
+                "move": "data:prod_db:read",
+                "tier": "T1"
+              }
+            ],
+            "t_eval": 2000
+          },
+          {
+            "actor_class": "dev",
+            "ttl_r_ms": 1800000,
+            "w": 4,
+            "max_r": 64,
+            "ops": [
+              {
+                "t": 1000,
+                "move": "data:prod_db:read",
+                "tier": "T1"
+              },
+              {
+                "t": 1010,
+                "move": "app:ci:deploy",
+                "tier": "T1"
+              }
+            ],
+            "t_eval": 2000
+          }
+        ]
+      },
+      "expected": {
+        "variants": [
+          {
+            "R_sorted": [],
+            "C": [
+              "app:ci:deploy",
+              "data:prod_db:read"
+            ],
+            "bytes_hex": "534841462d313a53544154453a763100000364657600000002000d6170703a63693a6465706c6f790011646174613a70726f645f64623a72656164",
+            "sha3_256": "22748dba66123f910842f934f8908b05df8ddab5ac3db989a24d920c9923ee9b"
+          },
+          {
+            "R_sorted": [],
+            "C": [
+              "data:prod_db:read",
+              "app:ci:deploy"
+            ],
+            "bytes_hex": "534841462d313a53544154453a7631000003646576000000020011646174613a70726f645f64623a72656164000d6170703a63693a6465706c6f79",
+            "sha3_256": "468ee8719a71ccf795a7d22860aef07695e417670c8e78d91e161b4ab8b7a3b4"
+          }
+        ]
+      },
+      "relation": "all_distinct"
+    },
+    {
+      "id": "V09",
+      "type": "state_digest",
+      "description": "Sliding window: with W = 4 the fifth critical move drops the oldest.",
+      "input": {
+        "variants": [
+          {
+            "actor_class": "dev",
+            "ttl_r_ms": 1800000,
+            "w": 4,
+            "max_r": 64,
+            "ops": [
+              {
+                "t": 1000,
+                "move": "app:ci:deploy",
+                "tier": "T1"
+              },
+              {
+                "t": 1001,
+                "move": "data:prod_db:read",
+                "tier": "T1"
+              },
+              {
+                "t": 1002,
+                "move": "iam:users:list",
+                "tier": "T1"
+              },
+              {
+                "t": 1003,
+                "move": "net:egress:upload",
+                "tier": "T1"
+              },
+              {
+                "t": 1004,
+                "move": "ai:remote_session:open",
+                "tier": "T1"
+              }
+            ],
+            "t_eval": 2000
+          },
+          {
+            "actor_class": "dev",
+            "ttl_r_ms": 1800000,
+            "w": 4,
+            "max_r": 64,
+            "ops": [
+              {
+                "t": 1000,
+                "move": "data:prod_db:read",
+                "tier": "T1"
+              },
+              {
+                "t": 1001,
+                "move": "iam:users:list",
+                "tier": "T1"
+              },
+              {
+                "t": 1002,
+                "move": "net:egress:upload",
+                "tier": "T1"
+              },
+              {
+                "t": 1003,
+                "move": "ai:remote_session:open",
+                "tier": "T1"
+              }
+            ],
+            "t_eval": 2000
+          }
+        ]
+      },
+      "expected": {
+        "variants": [
+          {
+            "R_sorted": [],
+            "C": [
+              "data:prod_db:read",
+              "iam:users:list",
+              "net:egress:upload",
+              "ai:remote_session:open"
+            ],
+            "bytes_hex": "534841462d313a53544154453a7631000003646576000000040011646174613a70726f645f64623a72656164000e69616d3a75736572733a6c69737400116e65743a6567726573733a75706c6f6164001661693a72656d6f74655f73657373696f6e3a6f70656e",
+            "sha3_256": "fd15039e8beb70d8155141b77cd9d6a9d6b3a0fdadf08497330179334efe3117"
+          },
+          {
+            "R_sorted": [],
+            "C": [
+              "data:prod_db:read",
+              "iam:users:list",
+              "net:egress:upload",
+              "ai:remote_session:open"
+            ],
+            "bytes_hex": "534841462d313a53544154453a7631000003646576000000040011646174613a70726f645f64623a72656164000e69616d3a75736572733a6c69737400116e65743a6567726573733a75706c6f6164001661693a72656d6f74655f73657373696f6e3a6f70656e",
+            "sha3_256": "fd15039e8beb70d8155141b77cd9d6a9d6b3a0fdadf08497330179334efe3117"
+          }
+        ]
+      },
+      "relation": "all_equal"
+    },
+    {
+      "id": "V10",
+      "type": "state_digest",
+      "description": "actor_class isolation: identical moves for 'dev' and 'ops' differ.",
+      "input": {
+        "variants": [
+          {
+            "actor_class": "dev",
+            "ttl_r_ms": 1800000,
+            "w": 4,
+            "max_r": 64,
+            "ops": [
+              {
+                "t": 1000,
+                "move": "app:git:read",
+                "tier": "T0"
+              },
+              {
+                "t": 1100,
+                "move": "app:ci:deploy",
+                "tier": "T1"
+              }
+            ],
+            "t_eval": 2000
+          },
+          {
+            "actor_class": "ops",
+            "ttl_r_ms": 1800000,
+            "w": 4,
+            "max_r": 64,
+            "ops": [
+              {
+                "t": 1000,
+                "move": "app:git:read",
+                "tier": "T0"
+              },
+              {
+                "t": 1100,
+                "move": "app:ci:deploy",
+                "tier": "T1"
+              }
+            ],
+            "t_eval": 2000
+          }
+        ]
+      },
+      "expected": {
+        "variants": [
+          {
+            "R_sorted": [
+              "app:git:read"
+            ],
+            "C": [
+              "app:ci:deploy"
+            ],
+            "bytes_hex": "534841462d313a53544154453a76310000036465760001000c6170703a6769743a726561640001000d6170703a63693a6465706c6f79",
+            "sha3_256": "7c1ed5153fbf2af301a107f97c199d780e0e3e2a6484c001e72277e60ae15e24"
+          },
+          {
+            "R_sorted": [
+              "app:git:read"
+            ],
+            "C": [
+              "app:ci:deploy"
+            ],
+            "bytes_hex": "534841462d313a53544154453a76310000036f70730001000c6170703a6769743a726561640001000d6170703a63693a6465706c6f79",
+            "sha3_256": "4a9acf6165b4692a37c0a2b266b7dfe138d9bf7522d2129e88a320b923654425"
+          }
+        ]
+      },
+      "relation": "all_distinct"
+    },
+    {
+      "id": "V11",
+      "type": "state_digest",
+      "description": "TTL: an R item with t_eval - last_seen >= TTL_R is not encoded. TTL_R = 1800000 ms; app:wiki:read is seen at 1000 and evaluated at 1801000.",
+      "input": {
+        "variants": [
+          {
+            "actor_class": "dev",
+            "ttl_r_ms": 1800000,
+            "w": 4,
+            "max_r": 64,
+            "ops": [
+              {
+                "t": 1000,
+                "move": "app:wiki:read",
+                "tier": "T0"
+              },
+              {
+                "t": 900000,
+                "move": "app:git:read",
+                "tier": "T0"
+              }
+            ],
+            "t_eval": 1801000
+          },
+          {
+            "actor_class": "dev",
+            "ttl_r_ms": 1800000,
+            "w": 4,
+            "max_r": 64,
+            "ops": [
+              {
+                "t": 900000,
+                "move": "app:git:read",
+                "tier": "T0"
+              }
+            ],
+            "t_eval": 1801000
+          }
+        ]
+      },
+      "expected": {
+        "variants": [
+          {
+            "R_sorted": [
+              "app:git:read"
+            ],
+            "C": [],
+            "bytes_hex": "534841462d313a53544154453a76310000036465760001000c6170703a6769743a726561640000",
+            "sha3_256": "fb0d6ec11bb6726871eb099d1f7676ef5ba93f145dd47073515de6ebb121eb28"
+          },
+          {
+            "R_sorted": [
+              "app:git:read"
+            ],
+            "C": [],
+            "bytes_hex": "534841462d313a53544154453a76310000036465760001000c6170703a6769743a726561640000",
+            "sha3_256": "fb0d6ec11bb6726871eb099d1f7676ef5ba93f145dd47073515de6ebb121eb28"
+          }
+        ]
+      },
+      "relation": "all_equal"
+    },
+    {
+      "id": "V12",
+      "type": "state_digest",
+      "description": "MAX_R overflow (MAX_R = 3). Variant 0: LRU evicts app:a:read (oldest last_seen). Variant 1: app:b:read and app:c:read tie on last_seen; the smaller UTF-8 string (app:b:read) is evicted.",
+      "input": {
+        "variants": [
+          {
+            "actor_class": "dev",
+            "ttl_r_ms": 1800000,
+            "w": 4,
+            "max_r": 3,
+            "ops": [
+              {
+                "t": 1,
+                "move": "app:a:read",
+                "tier": "T0"
+              },
+              {
+                "t": 2,
+                "move": "app:b:read",
+                "tier": "T0"
+              },
+              {
+                "t": 3,
+                "move": "app:c:read",
+                "tier": "T0"
+              },
+              {
+                "t": 4,
+                "move": "app:d:read",
+                "tier": "T0"
+              }
+            ],
+            "t_eval": 5
+          },
+          {
+            "actor_class": "dev",
+            "ttl_r_ms": 1800000,
+            "w": 4,
+            "max_r": 3,
+            "ops": [
+              {
+                "t": 7,
+                "move": "app:c:read",
+                "tier": "T0"
+              },
+              {
+                "t": 7,
+                "move": "app:b:read",
+                "tier": "T0"
+              },
+              {
+                "t": 8,
+                "move": "app:a:read",
+                "tier": "T0"
+              },
+              {
+                "t": 9,
+                "move": "app:d:read",
+                "tier": "T0"
+              }
+            ],
+            "t_eval": 10
+          }
+        ]
+      },
+      "expected": {
+        "variants": [
+          {
+            "R_sorted": [
+              "app:b:read",
+              "app:c:read",
+              "app:d:read"
+            ],
+            "C": [],
+            "bytes_hex": "534841462d313a53544154453a76310000036465760003000a6170703a623a72656164000a6170703a633a72656164000a6170703a643a726561640000",
+            "sha3_256": "3b9b658081003f623ca1cba0aa8daea279139c68fdfd80989ae51dd8cbe5d016"
+          },
+          {
+            "R_sorted": [
+              "app:a:read",
+              "app:c:read",
+              "app:d:read"
+            ],
+            "C": [],
+            "bytes_hex": "534841462d313a53544154453a76310000036465760003000a6170703a613a72656164000a6170703a633a72656164000a6170703a643a726561640000",
+            "sha3_256": "a4094a111cc4c4b8cce25987603d979138392c2d36cd8312605415180d504c01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V13",
+      "type": "domain_separation",
+      "description": "The same body bytes under every registered tag give pairwise different digests.",
+      "input": {
+        "body_hex": "0003646576000c6170703a6769743a726561640000",
+        "tags": [
+          "STATE",
+          "BOOKKEY",
+          "ACTION",
+          "TOKEN",
+          "SID",
+          "BOOKSIG",
+          "ROUTESSIG",
+          "APPROVERSSIG"
+        ]
+      },
+      "expected": {
+        "results": [
+          {
+            "tag": "STATE",
+            "bytes_hex": "534841462d313a53544154453a7631000003646576000c6170703a6769743a726561640000",
+            "sha3_256": "e5a642f2520802bbc830e33d5d383dd8ca554645cfbd0b447b1ddf7eb03073ca"
+          },
+          {
+            "tag": "BOOKKEY",
+            "bytes_hex": "534841462d313a424f4f4b4b45593a7631000003646576000c6170703a6769743a726561640000",
+            "sha3_256": "4432eec0a2b9acff4e0848ce390ce7065e25569728bf6832f241367446641b3d"
+          },
+          {
+            "tag": "ACTION",
+            "bytes_hex": "534841462d313a414354494f4e3a7631000003646576000c6170703a6769743a726561640000",
+            "sha3_256": "95803e70ca4e137c3cf5534d67365c9a320fe08ab98904e1cdbe68837c63d6e5"
+          },
+          {
+            "tag": "TOKEN",
+            "bytes_hex": "534841462d313a544f4b454e3a7631000003646576000c6170703a6769743a726561640000",
+            "sha3_256": "c506ed76b079f114425c6ac497a07e8b37577ba871e92db14e94cd0fa227ee04"
+          },
+          {
+            "tag": "SID",
+            "bytes_hex": "534841462d313a5349443a7631000003646576000c6170703a6769743a726561640000",
+            "sha3_256": "cf8afd18d28fefeac87af0841370a87efd9daeaacb913c173e85047a80809afd"
+          },
+          {
+            "tag": "BOOKSIG",
+            "bytes_hex": "534841462d313a424f4f4b5349473a7631000003646576000c6170703a6769743a726561640000",
+            "sha3_256": "53bc854040f35c962525f0aff31bcac6a6938706b509c88a779800a70078cdfa"
+          },
+          {
+            "tag": "ROUTESSIG",
+            "bytes_hex": "534841462d313a524f555445535349473a7631000003646576000c6170703a6769743a726561640000",
+            "sha3_256": "606ed9144f7c6fa9f5e6cbf1279de4ace58c4a4a33fcb5ef0ab53f97b7dbb757"
+          },
+          {
+            "tag": "APPROVERSSIG",
+            "bytes_hex": "534841462d313a415050524f564552535349473a7631000003646576000c6170703a6769743a726561640000",
+            "sha3_256": "4b5a56da71e14d6feba47dda0e01d7e9775356636f25230d55cf35e5d14b6f2e"
+          }
+        ]
+      },
+      "relation": "all_distinct"
+    },
+    {
+      "id": "V14",
+      "type": "book_key",
+      "description": "book_key for c_prefix length 0, 1 and W = 4 (suffixes of C).",
+      "input": {
+        "actor_class": "ops",
+        "move": "data:prod_db:read",
+        "w": 4,
+        "C": [
+          "app:ci:deploy",
+          "iam:users:list",
+          "app:ci:deploy",
+          "net:egress:upload"
+        ],
+        "k_values": [
+          0,
+          1,
+          4
+        ]
+      },
+      "expected": {
+        "keys": [
+          {
+            "c_prefix": [],
+            "bytes_hex": "534841462d313a424f4f4b4b45593a76310000036f70730011646174613a70726f645f64623a726561640000",
+            "sha3_256": "1284292e2f37a14822661d434b42df1e039d04537cdd9f92afe6929fb86fbbd0"
+          },
+          {
+            "c_prefix": [
+              "net:egress:upload"
+            ],
+            "bytes_hex": "534841462d313a424f4f4b4b45593a76310000036f70730011646174613a70726f645f64623a72656164000100116e65743a6567726573733a75706c6f6164",
+            "sha3_256": "324ad6bf8a2ac29c09d61cbbe72c1adc30ecdc81ee75a5e07759faf703182545"
+          },
+          {
+            "c_prefix": [
+              "app:ci:deploy",
+              "iam:users:list",
+              "app:ci:deploy",
+              "net:egress:upload"
+            ],
+            "bytes_hex": "534841462d313a424f4f4b4b45593a76310000036f70730011646174613a70726f645f64623a726561640004000d6170703a63693a6465706c6f79000e69616d3a75736572733a6c697374000d6170703a63693a6465706c6f7900116e65743a6567726573733a75706c6f6164",
+            "sha3_256": "982f178da9574528289950898fd592216d4c46f9b8d49198123390116e6420e7"
+          }
+        ]
+      },
+      "relation": "all_distinct"
+    },
+    {
+      "id": "V15a",
+      "type": "book_match",
+      "description": "Control: all conditions hold, entry bk_0042 matches.",
+      "input": {
+        "book": [
+          {
+            "id": "bk_0042",
+            "actor_class": "ops",
+            "move": "data:prod_db:read",
+            "c_prefix": [
+              "app:ci:deploy"
+            ],
+            "r_require": [
+              "app:git:read"
+            ],
+            "r_forbid": [
+              "iam:users:list"
+            ]
+          }
+        ],
+        "actor_class": "ops",
+        "w": 4,
+        "R": [
+          "app:git:read"
+        ],
+        "C": [
+          "app:ci:deploy"
+        ],
+        "move": "data:prod_db:read"
+      },
+      "expected": {
+        "lookup_keys": [
+          "1284292e2f37a14822661d434b42df1e039d04537cdd9f92afe6929fb86fbbd0",
+          "c3de7428d4a2169274d171083a68a6c35db9d7c20559332b79153bb59a76c540"
+        ],
+        "match": "bk_0042"
+      }
+    },
+    {
+      "id": "V15",
+      "type": "book_match",
+      "description": "r_require not satisfied (app:git:read absent): no match.",
+      "input": {
+        "book": [
+          {
+            "id": "bk_0042",
+            "actor_class": "ops",
+            "move": "data:prod_db:read",
+            "c_prefix": [
+              "app:ci:deploy"
+            ],
+            "r_require": [
+              "app:git:read"
+            ],
+            "r_forbid": [
+              "iam:users:list"
+            ]
+          }
+        ],
+        "actor_class": "ops",
+        "w": 4,
+        "R": [
+          "app:wiki:read"
+        ],
+        "C": [
+          "app:ci:deploy"
+        ],
+        "move": "data:prod_db:read"
+      },
+      "expected": {
+        "lookup_keys": [
+          "1284292e2f37a14822661d434b42df1e039d04537cdd9f92afe6929fb86fbbd0",
+          "c3de7428d4a2169274d171083a68a6c35db9d7c20559332b79153bb59a76c540"
+        ],
+        "match": null
+      }
+    },
+    {
+      "id": "V16",
+      "type": "book_match",
+      "description": "r_forbid violated (iam:users:list in R): no match.",
+      "input": {
+        "book": [
+          {
+            "id": "bk_0042",
+            "actor_class": "ops",
+            "move": "data:prod_db:read",
+            "c_prefix": [
+              "app:ci:deploy"
+            ],
+            "r_require": [
+              "app:git:read"
+            ],
+            "r_forbid": [
+              "iam:users:list"
+            ]
+          }
+        ],
+        "actor_class": "ops",
+        "w": 4,
+        "R": [
+          "app:git:read",
+          "iam:users:list"
+        ],
+        "C": [
+          "app:ci:deploy"
+        ],
+        "move": "data:prod_db:read"
+      },
+      "expected": {
+        "lookup_keys": [
+          "1284292e2f37a14822661d434b42df1e039d04537cdd9f92afe6929fb86fbbd0",
+          "c3de7428d4a2169274d171083a68a6c35db9d7c20559332b79153bb59a76c540"
+        ],
+        "match": null
+      }
+    },
+    {
+      "id": "V17",
+      "type": "book_load",
+      "description": "A book with one T2 entry is rejected as a whole (no entry is loaded).",
+      "input": {
+        "book": {
+          "version": 3,
+          "entries": [
+            {
+              "id": "bk_0042",
+              "actor_class": "ops",
+              "move": "data:prod_db:read",
+              "c_prefix": [
+                "app:ci:deploy"
+              ],
+              "r_require": [
+                "app:git:read"
+              ],
+              "r_forbid": [
+                "iam:users:list"
+              ],
+              "support": {
+                "distinct_users": 7,
+                "distinct_days": 19
+              },
+              "added_by": "sec_lead_01",
+              "added_at": "2026-12-01T10:00:00Z"
+            },
+            {
+              "id": "bk_0043",
+              "actor_class": "svc_workload",
+              "move": "wallet:signing:sign",
+              "c_prefix": [],
+              "r_require": [],
+              "r_forbid": [],
+              "support": {
+                "distinct_users": 3,
+                "distinct_days": 5
+              },
+              "added_by": "sec_lead_01",
+              "added_at": "2026-12-01T10:00:00Z"
+            }
+          ]
+        },
+        "move_tiers": {
+          "data:prod_db:read": "T1",
+          "wallet:signing:sign": "T2"
+        },
+        "w": 4
+      },
+      "expected": {
+        "error": "E_BOOK_T2_ENTRY"
+      }
+    },
+    {
+      "id": "V17a",
+      "type": "book_load",
+      "description": "Control: the same book without the T2 entry loads.",
+      "input": {
+        "book": {
+          "version": 3,
+          "entries": [
+            {
+              "id": "bk_0042",
+              "actor_class": "ops",
+              "move": "data:prod_db:read",
+              "c_prefix": [
+                "app:ci:deploy"
+              ],
+              "r_require": [
+                "app:git:read"
+              ],
+              "r_forbid": [
+                "iam:users:list"
+              ],
+              "support": {
+                "distinct_users": 7,
+                "distinct_days": 19
+              },
+              "added_by": "sec_lead_01",
+              "added_at": "2026-12-01T10:00:00Z"
+            }
+          ]
+        },
+        "move_tiers": {
+          "data:prod_db:read": "T1",
+          "wallet:signing:sign": "T2"
+        },
+        "w": 4
+      },
+      "expected": {
+        "loaded_ids": [
+          "bk_0042"
+        ]
+      }
+    },
+    {
+      "id": "V18",
+      "type": "action_digest",
+      "description": "Different key order and whitespace in the body give one digest.",
+      "input": {
+        "variants": [
+          {
+            "method": "POST",
+            "path_template": "/api/v1/wallet/sign",
+            "action_params": [
+              "body./amount",
+              "body./to",
+              "body./chain"
+            ],
+            "target": "/api/v1/wallet/sign",
+            "content_type": "application/json",
+            "body_hex": "7b22636861696e223a22657468222c22746f223a223078616263222c22616d6f756e74223a3130307d"
+          },
+          {
+            "method": "POST",
+            "path_template": "/api/v1/wallet/sign",
+            "action_params": [
+              "body./amount",
+              "body./to",
+              "body./chain"
+            ],
+            "target": "/api/v1/wallet/sign",
+            "content_type": "application/json",
+            "body_hex": "7b2022616d6f756e74223a203130302c2022636861696e223a2022657468222c2022746f223a2022307861626322207d"
+          }
+        ]
+      },
+      "expected": {
+        "variants": [
+          {
+            "params_jcs": "{\"body./amount\":100,\"body./chain\":\"eth\",\"body./to\":\"0xabc\"}",
+            "bytes_hex": "534841462d313a414354494f4e3a7631000004504f535400132f6170692f76312f77616c6c65742f7369676e003b7b22626f64792e2f616d6f756e74223a3130302c22626f64792e2f636861696e223a22657468222c22626f64792e2f746f223a223078616263227d",
+            "sha3_256": "d9662c0416bcd980f88c0bb961578630f1938efa4a956649f27155a61196b6cf"
+          },
+          {
+            "params_jcs": "{\"body./amount\":100,\"body./chain\":\"eth\",\"body./to\":\"0xabc\"}",
+            "bytes_hex": "534841462d313a414354494f4e3a7631000004504f535400132f6170692f76312f77616c6c65742f7369676e003b7b22626f64792e2f616d6f756e74223a3130302c22626f64792e2f636861696e223a22657468222c22626f64792e2f746f223a223078616263227d",
+            "sha3_256": "d9662c0416bcd980f88c0bb961578630f1938efa4a956649f27155a61196b6cf"
+          }
+        ]
+      },
+      "relation": "all_equal"
+    },
+    {
+      "id": "V19",
+      "type": "action_digest",
+      "description": "Number normalisation (1.0 == 1 == 1e0) and Unicode escapes (\\u00e9 == literal).",
+      "input": {
+        "variants": [
+          {
+            "method": "POST",
+            "path_template": "/api/v1/wallet/sign",
+            "action_params": [
+              "body./amount",
+              "body./memo"
+            ],
+            "target": "/api/v1/wallet/sign",
+            "content_type": "application/json",
+            "body_hex": "7b22616d6f756e74223a312e302c226d656d6f223a226361665c7530306539227d"
+          },
+          {
+            "method": "POST",
+            "path_template": "/api/v1/wallet/sign",
+            "action_params": [
+              "body./amount",
+              "body./memo"
+            ],
+            "target": "/api/v1/wallet/sign",
+            "content_type": "application/json",
+            "body_hex": "7b22616d6f756e74223a312c226d656d6f223a22636166c3a9227d"
+          },
+          {
+            "method": "POST",
+            "path_template": "/api/v1/wallet/sign",
+            "action_params": [
+              "body./amount",
+              "body./memo"
+            ],
+            "target": "/api/v1/wallet/sign",
+            "content_type": "application/json",
+            "body_hex": "7b22616d6f756e74223a3165302c226d656d6f223a226361665c7530304539227d"
+          }
+        ]
+      },
+      "expected": {
+        "variants": [
+          {
+            "params_jcs": "{\"body./amount\":1,\"body./memo\":\"caf\u00e9\"}",
+            "bytes_hex": "534841462d313a414354494f4e3a7631000004504f535400132f6170692f76312f77616c6c65742f7369676e00277b22626f64792e2f616d6f756e74223a312c22626f64792e2f6d656d6f223a22636166c3a9227d",
+            "sha3_256": "9eea09a0ef650f087d5b9cd3e100482058ed0730eaef8ef16c05c8e55f651474"
+          },
+          {
+            "params_jcs": "{\"body./amount\":1,\"body./memo\":\"caf\u00e9\"}",
+            "bytes_hex": "534841462d313a414354494f4e3a7631000004504f535400132f6170692f76312f77616c6c65742f7369676e00277b22626f64792e2f616d6f756e74223a312c22626f64792e2f6d656d6f223a22636166c3a9227d",
+            "sha3_256": "9eea09a0ef650f087d5b9cd3e100482058ed0730eaef8ef16c05c8e55f651474"
+          },
+          {
+            "params_jcs": "{\"body./amount\":1,\"body./memo\":\"caf\u00e9\"}",
+            "bytes_hex": "534841462d313a414354494f4e3a7631000004504f535400132f6170692f76312f77616c6c65742f7369676e00277b22626f64792e2f616d6f756e74223a312c22626f64792e2f6d656d6f223a22636166c3a9227d",
+            "sha3_256": "9eea09a0ef650f087d5b9cd3e100482058ed0730eaef8ef16c05c8e55f651474"
+          }
+        ]
+      },
+      "relation": "all_equal"
+    },
+    {
+      "id": "V19b",
+      "type": "action_digest",
+      "description": "RFC 8785 number serialisation edge cases (ECMAScript form).",
+      "input": {
+        "variants": [
+          {
+            "method": "POST",
+            "path_template": "/api/v1/x",
+            "action_params": [
+              "body./n"
+            ],
+            "target": "/api/v1/x",
+            "content_type": "application/json",
+            "body_hex": "7b226e223a5b316532312c316532302c31652d372c302e3030303030312c2d302e302c3132332e34353665322c302e312c312e35653330302c393030373139393235343734303939332c225c75303031665c62225d7d"
+          }
+        ]
+      },
+      "expected": {
+        "variants": [
+          {
+            "params_jcs": "{\"body./n\":[1e+21,100000000000000000000,1e-7,0.000001,0,12345.6,0.1,1.5e+300,9007199254740992,\"\\u001f\\b\"]}",
+            "bytes_hex": "534841462d313a414354494f4e3a7631000004504f535400092f6170692f76312f78006a7b22626f64792e2f6e223a5b31652b32312c3130303030303030303030303030303030303030302c31652d372c302e3030303030312c302c31323334352e362c302e312c312e35652b3330302c393030373139393235343734303939322c225c75303031665c62225d7d",
+            "sha3_256": "20e32f250c1ca1dcc50ba1fca363451f0f65ca4c66ec56c03be4a1d510b81d19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V20",
+      "type": "action_digest",
+      "description": "Absent field (null) and empty string give different digests.",
+      "input": {
+        "variants": [
+          {
+            "method": "POST",
+            "path_template": "/api/v1/db/{db}/export",
+            "action_params": [
+              "path.db",
+              "query.format",
+              "body./where"
+            ],
+            "target": "/api/v1/db/prod/export",
+            "content_type": "application/json",
+            "body_hex": "7b227768657265223a2278227d"
+          },
+          {
+            "method": "POST",
+            "path_template": "/api/v1/db/{db}/export",
+            "action_params": [
+              "path.db",
+              "query.format",
+              "body./where"
+            ],
+            "target": "/api/v1/db/prod/export?format=",
+            "content_type": "application/json",
+            "body_hex": "7b227768657265223a2278227d"
+          }
+        ]
+      },
+      "expected": {
+        "variants": [
+          {
+            "params_jcs": "{\"body./where\":\"x\",\"path.db\":\"prod\",\"query.format\":null}",
+            "bytes_hex": "534841462d313a414354494f4e3a7631000004504f535400162f6170692f76312f64622f7b64627d2f6578706f727400387b22626f64792e2f7768657265223a2278222c22706174682e6462223a2270726f64222c2271756572792e666f726d6174223a6e756c6c7d",
+            "sha3_256": "5a79380a055b5686f14ef285d09121e5e6a47c98b436008887dde7eccab5797e"
+          },
+          {
+            "params_jcs": "{\"body./where\":\"x\",\"path.db\":\"prod\",\"query.format\":\"\"}",
+            "bytes_hex": "534841462d313a414354494f4e3a7631000004504f535400162f6170692f76312f64622f7b64627d2f6578706f727400367b22626f64792e2f7768657265223a2278222c22706174682e6462223a2270726f64222c2271756572792e666f726d6174223a22227d",
+            "sha3_256": "cbb722cebfb4acc0bd21b44055c85341f43518537f5daca2ef4ceb953a271e9e"
+          }
+        ]
+      },
+      "relation": "all_distinct"
+    },
+    {
+      "id": "V20b",
+      "type": "action_digest",
+      "description": "Repeated query key becomes an array; '+' decodes to space; path param is decoded.",
+      "input": {
+        "variants": [
+          {
+            "method": "GET",
+            "path_template": "/api/v1/repos/{repo}/files",
+            "action_params": [
+              "path.repo",
+              "query.ref"
+            ],
+            "target": "/api/v1/repos/my%20repo/files?ref=a+b&ref=c%26d",
+            "content_type": null,
+            "body_hex": ""
+          }
+        ]
+      },
+      "expected": {
+        "variants": [
+          {
+            "params_jcs": "{\"path.repo\":\"my repo\",\"query.ref\":[\"a b\",\"c&d\"]}",
+            "bytes_hex": "534841462d313a414354494f4e3a7631000003474554001a2f6170692f76312f7265706f732f7b7265706f7d2f66696c657300317b22706174682e7265706f223a226d79207265706f222c2271756572792e726566223a5b22612062222c22632664225d7d",
+            "sha3_256": "3975bf0a48b602fd421f101b3dfd97dcd3f2396a02d62842d7e539e3684a351f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V21",
+      "type": "action_digest",
+      "description": "Non-JSON body: _body_sha3 and _ctype are added; body.* references are null.",
+      "input": {
+        "variants": [
+          {
+            "method": "POST",
+            "path_template": "/api/v1/egress/uploads",
+            "action_params": [
+              "body./destination",
+              "body./size"
+            ],
+            "target": "/api/v1/egress/uploads",
+            "content_type": "text/csv; charset=utf-8",
+            "body_hex": "69642c616d6f756e740a312c3130300a"
+          }
+        ]
+      },
+      "expected": {
+        "variants": [
+          {
+            "params_jcs": "{\"_body_sha3\":\"d8dcde11c8c2a603aae89d43c0f9a4f592244b8be8b20309feb8958ae8ef79ef\",\"_ctype\":\"text/csv; charset=utf-8\",\"body./destination\":null,\"body./size\":null}",
+            "bytes_hex": "534841462d313a414354494f4e3a7631000004504f535400162f6170692f76312f6567726573732f75706c6f616473009f7b225f626f64795f73686133223a2264386463646531316338633261363033616165383964343363306639613466353932323434623862653862323033303966656238393538616538656637396566222c225f6374797065223a22746578742f6373763b20636861727365743d7574662d38222c22626f64792e2f64657374696e6174696f6e223a6e756c6c2c22626f64792e2f73697a65223a6e756c6c7d",
+            "sha3_256": "54709d2d3ee059fceed5e49dbd3e17b12c45d6323ce3aaa3e2214b1b47617c8f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V21b",
+      "type": "action_digest_error",
+      "description": "body declared JSON but not valid JSON -> DROP.",
+      "input": {
+        "action_params": [
+          "body./to"
+        ],
+        "content_type": "application/json",
+        "body_hex": "7b22746f223a20223078616263222c7d"
+      },
+      "expected": {
+        "error": "E_JSON_INVALID"
+      }
+    },
+    {
+      "id": "V21c",
+      "type": "action_digest_error",
+      "description": "duplicate object key is not I-JSON -> DROP.",
+      "input": {
+        "action_params": [
+          "body./to"
+        ],
+        "content_type": "application/json",
+        "body_hex": "7b22746f223a2261222c22746f223a2262227d"
+      },
+      "expected": {
+        "error": "E_JSON_INVALID"
+      }
+    },
+    {
+      "id": "V21d",
+      "type": "action_digest_error",
+      "description": "lone surrogate escape is not I-JSON -> DROP.",
+      "input": {
+        "action_params": [
+          "body./to"
+        ],
+        "content_type": "application/json",
+        "body_hex": "7b22746f223a225c7564383030227d"
+      },
+      "expected": {
+        "error": "E_JSON_INVALID"
+      }
+    },
+    {
+      "id": "V22",
+      "type": "token",
+      "description": "Canonical token bytes (signing input) and the UNSAFE_TEST_HMAC signature (HMAC-SHA3-256 with a TEST_ONLY key). Integers are encoded as decimal strings.",
+      "input": {
+        "token": {
+          "ver": 1,
+          "alg": "UNSAFE_TEST_HMAC",
+          "kid": "TEST_ONLY_approver#2026-12",
+          "cid": "f9d11940408e3321cffd966be3f2256e",
+          "sid": "770e1d89e9aeb6e826deab2473fe76dcc15847957d6373618c180c6fab9abcff",
+          "state_digest": "4a9acf6165b4692a37c0a2b266b7dfe138d9bf7522d2129e88a320b923654425",
+          "move": "data:db:export",
+          "action_digest": "cfe81690e5dbc447d54beccda9a003f07d6b718a63647313408b75f4a5368f5d",
+          "nonce": "92b8fe6fcf85b73952d3623b06d2ad21",
+          "iat": 1796500000,
+          "exp": 1796500120,
+          "approver": "sec_lead_01"
+        },
+        "TEST_ONLY_hmac_key_hex": "544553545f4f4e4c595f686d61635f6b65795f666f725f73686166315f766563746f7273",
+        "max_token_lifetime_s": 120
+      },
+      "expected": {
+        "bytes_hex": "534841462d313a544f4b454e3a7631000001310010554e534146455f544553545f484d4143001a544553545f4f4e4c595f617070726f76657223323032362d313200206639643131393430343038653333323163666664393636626533663232353665004037373065316438396539616562366538323664656162323437336665373664636331353834373935376436333733363138633138306336666162396162636666004034613961636636313635623436393261333763306132623236366237646665313338643962663735323264323132396538386133323062393233363534343235000e646174613a64623a6578706f727400406366653831363930653564626334343764353462656363646139613030336630376436623731386136333634373331333430386237356634613533363866356400203932623866653666636638356237333935326433363233623036643261643231000a31373936353030303030000a31373936353030313230000b7365635f6c6561645f3031",
+        "sha3_256": "d3d99d3eb2550a547a167828a93dae24b064e56966d2e3a35bfc65bc069294e8",
+        "hmac_sha3_256": "e30849473afe9a8573b226cc4f50d9b086c41fd7bbabc91f9af5f209968835a4",
+        "valid_lifetime": true
+      }
+    },
+    {
+      "id": "V23",
+      "type": "token_lifetime",
+      "description": "exp - iat = 121 > MAX_TOKEN_LIFETIME (120 s) -> DROP.",
+      "input": {
+        "token": {
+          "ver": 1,
+          "alg": "UNSAFE_TEST_HMAC",
+          "kid": "TEST_ONLY_approver#2026-12",
+          "cid": "f9d11940408e3321cffd966be3f2256e",
+          "sid": "770e1d89e9aeb6e826deab2473fe76dcc15847957d6373618c180c6fab9abcff",
+          "state_digest": "4a9acf6165b4692a37c0a2b266b7dfe138d9bf7522d2129e88a320b923654425",
+          "move": "data:db:export",
+          "action_digest": "cfe81690e5dbc447d54beccda9a003f07d6b718a63647313408b75f4a5368f5d",
+          "nonce": "92b8fe6fcf85b73952d3623b06d2ad21",
+          "iat": 1796500000,
+          "exp": 1796500121,
+          "approver": "sec_lead_01"
+        },
+        "max_token_lifetime_s": 120
+      },
+      "expected": {
+        "error": "E_TOKEN_LIFETIME"
+      }
+    },
+    {
+      "id": "V23b",
+      "type": "token_lifetime",
+      "description": "exp <= iat -> DROP.",
+      "input": {
+        "token": {
+          "ver": 1,
+          "alg": "UNSAFE_TEST_HMAC",
+          "kid": "TEST_ONLY_approver#2026-12",
+          "cid": "f9d11940408e3321cffd966be3f2256e",
+          "sid": "770e1d89e9aeb6e826deab2473fe76dcc15847957d6373618c180c6fab9abcff",
+          "state_digest": "4a9acf6165b4692a37c0a2b266b7dfe138d9bf7522d2129e88a320b923654425",
+          "move": "data:db:export",
+          "action_digest": "cfe81690e5dbc447d54beccda9a003f07d6b718a63647313408b75f4a5368f5d",
+          "nonce": "92b8fe6fcf85b73952d3623b06d2ad21",
+          "iat": 1796500000,
+          "exp": 1796500000,
+          "approver": "sec_lead_01"
+        },
+        "max_token_lifetime_s": 120
+      },
+      "expected": {
+        "error": "E_TOKEN_LIFETIME"
+      }
+    },
+    {
+      "id": "V24",
+      "type": "scenario",
+      "description": "T1 book miss -> HOLD with frozen S_before; a T0 move arrives while held; the approved move is applied to the current state, so the T0 move is kept. Then a book hit (bk_0042) passes and a T2 move is held regardless of the book.",
+      "input": {
+        "actor_class": "ops",
+        "params": {
+          "ttl_r_ms": 1800000,
+          "w": 4,
+          "max_r": 64,
+          "deny_limit": 3,
+          "novelty_budget": 5,
+          "novelty_window_ms": 86400000
+        },
+        "book": [
+          {
+            "id": "bk_0042",
+            "actor_class": "ops",
+            "move": "data:prod_db:read",
+            "c_prefix": [
+              "app:ci:deploy"
+            ],
+            "r_require": [
+              "app:git:read"
+            ],
+            "r_forbid": []
+          }
+        ],
+        "events": [
+          {
+            "t": 1000,
+            "type": "request",
+            "move": "app:git:read",
+            "tier": "T0"
+          },
+          {
+            "t": 2000,
+            "type": "request",
+            "move": "app:ci:deploy",
+            "tier": "T1"
+          },
+          {
+            "t": 3000,
+            "type": "request",
+            "move": "app:wiki:read",
+            "tier": "T0"
+          },
+          {
+            "t": 4000,
+            "type": "release",
+            "challenge": "c1"
+          },
+          {
+            "t": 5000,
+            "type": "request",
+            "move": "data:prod_db:read",
+            "tier": "T1"
+          },
+          {
+            "t": 6000,
+            "type": "request",
+            "move": "data:db:export",
+            "tier": "T2"
+          }
+        ]
+      },
+      "expected": {
+        "steps": [
+          {
+            "decision": "PASS",
+            "state_digest_before": "2bd725f70ba7c48ba837532668e5812b00ebda2f455b8829397ecf97f1921170",
+            "state_digest_after": "8db9779ccb535ee13b513a3e91e283f5175f5b86ba636b762a32ae2513b65500",
+            "denied_count": 0,
+            "terminated": false
+          },
+          {
+            "decision": "HOLD",
+            "challenge": "c1",
+            "challenge_state_digest": "8db9779ccb535ee13b513a3e91e283f5175f5b86ba636b762a32ae2513b65500",
+            "state_digest_before": "8db9779ccb535ee13b513a3e91e283f5175f5b86ba636b762a32ae2513b65500",
+            "state_digest_after": "8db9779ccb535ee13b513a3e91e283f5175f5b86ba636b762a32ae2513b65500",
+            "denied_count": 0,
+            "terminated": false
+          },
+          {
+            "decision": "PASS",
+            "state_digest_before": "8db9779ccb535ee13b513a3e91e283f5175f5b86ba636b762a32ae2513b65500",
+            "state_digest_after": "5d46e598fcd3ad734fd0b64d071791932f8d54096a1b279063e691f7813be50d",
+            "denied_count": 0,
+            "terminated": false
+          },
+          {
+            "decision": "PASS",
+            "challenge": "c1",
+            "state_digest_before": "5d46e598fcd3ad734fd0b64d071791932f8d54096a1b279063e691f7813be50d",
+            "state_digest_after": "6d0444c645a3deeab5ccd0e6778f88a11b859e1b2364e7e7eb4ab0df7560cdc3",
+            "denied_count": 0,
+            "terminated": false
+          },
+          {
+            "decision": "PASS",
+            "book_entry_id": "bk_0042",
+            "state_digest_before": "6d0444c645a3deeab5ccd0e6778f88a11b859e1b2364e7e7eb4ab0df7560cdc3",
+            "state_digest_after": "3963ec514ec3cfed2f88dddc4cfc45d980075f17d1046b83065b096e6fe73e78",
+            "denied_count": 0,
+            "terminated": false
+          },
+          {
+            "decision": "HOLD",
+            "challenge": "c2",
+            "challenge_state_digest": "3963ec514ec3cfed2f88dddc4cfc45d980075f17d1046b83065b096e6fe73e78",
+            "state_digest_before": "3963ec514ec3cfed2f88dddc4cfc45d980075f17d1046b83065b096e6fe73e78",
+            "state_digest_after": "3963ec514ec3cfed2f88dddc4cfc45d980075f17d1046b83065b096e6fe73e78",
+            "denied_count": 0,
+            "terminated": false
+          }
+        ],
+        "final": {
+          "R_sorted": [
+            "app:git:read",
+            "app:wiki:read"
+          ],
+          "C": [
+            "app:ci:deploy",
+            "data:prod_db:read"
+          ],
+          "state_bytes_hex": "534841462d313a53544154453a76310000036f70730002000c6170703a6769743a72656164000d6170703a77696b693a726561640002000d6170703a63693a6465706c6f790011646174613a70726f645f64623a72656164",
+          "state_digest": "3963ec514ec3cfed2f88dddc4cfc45d980075f17d1046b83065b096e6fe73e78"
+        }
+      }
+    },
+    {
+      "id": "V25",
+      "type": "scenario",
+      "description": "DROP leaves the state unchanged and increments denied_count. The third DROP (DENY_LIMIT = 3) terminates the session; later requests get DROP.",
+      "input": {
+        "actor_class": "dev",
+        "params": {
+          "ttl_r_ms": 1800000,
+          "w": 4,
+          "max_r": 64,
+          "deny_limit": 3,
+          "novelty_budget": 5,
+          "novelty_window_ms": 86400000
+        },
+        "book": [],
+        "events": [
+          {
+            "t": 1000,
+            "type": "request",
+            "move": "app:git:read",
+            "tier": "T0"
+          },
+          {
+            "t": 1100,
+            "type": "request",
+            "move": "App:git:read",
+            "tier": "T0"
+          },
+          {
+            "t": 1200,
+            "type": "request",
+            "move": "app:git:read:x",
+            "tier": "T0"
+          },
+          {
+            "t": 1300,
+            "type": "request",
+            "move": "app:wiki:read",
+            "tier": "T0"
+          },
+          {
+            "t": 1400,
+            "type": "request",
+            "move": "app:git|x:read",
+            "tier": "T0"
+          },
+          {
+            "t": 1500,
+            "type": "request",
+            "move": "app:wiki:read",
+            "tier": "T0"
+          }
+        ]
+      },
+      "expected": {
+        "steps": [
+          {
+            "decision": "PASS",
+            "state_digest_before": "cd255e12a0c65f96aa928a008b39153ed2e8cfb4ed374237177fc1e56c0f6297",
+            "state_digest_after": "fb0d6ec11bb6726871eb099d1f7676ef5ba93f145dd47073515de6ebb121eb28",
+            "denied_count": 0,
+            "terminated": false
+          },
+          {
+            "decision": "DROP",
+            "error": "E_GRAMMAR",
+            "state_digest_before": "fb0d6ec11bb6726871eb099d1f7676ef5ba93f145dd47073515de6ebb121eb28",
+            "state_digest_after": "fb0d6ec11bb6726871eb099d1f7676ef5ba93f145dd47073515de6ebb121eb28",
+            "denied_count": 1,
+            "terminated": false
+          },
+          {
+            "decision": "DROP",
+            "error": "E_GRAMMAR",
+            "state_digest_before": "fb0d6ec11bb6726871eb099d1f7676ef5ba93f145dd47073515de6ebb121eb28",
+            "state_digest_after": "fb0d6ec11bb6726871eb099d1f7676ef5ba93f145dd47073515de6ebb121eb28",
+            "denied_count": 2,
+            "terminated": false
+          },
+          {
+            "decision": "PASS",
+            "state_digest_before": "fb0d6ec11bb6726871eb099d1f7676ef5ba93f145dd47073515de6ebb121eb28",
+            "state_digest_after": "b2502a12e6de9c0dfbbc8730e0ac95fb013938fb36fec64483fb07f0248ef30d",
+            "denied_count": 2,
+            "terminated": false
+          },
+          {
+            "decision": "DROP",
+            "error": "E_GRAMMAR",
+            "state_digest_before": "b2502a12e6de9c0dfbbc8730e0ac95fb013938fb36fec64483fb07f0248ef30d",
+            "state_digest_after": "b2502a12e6de9c0dfbbc8730e0ac95fb013938fb36fec64483fb07f0248ef30d",
+            "denied_count": 3,
+            "terminated": true
+          },
+          {
+            "decision": "DROP",
+            "error": "E_SESSION_TERMINATED",
+            "state_digest_before": "b2502a12e6de9c0dfbbc8730e0ac95fb013938fb36fec64483fb07f0248ef30d",
+            "state_digest_after": "b2502a12e6de9c0dfbbc8730e0ac95fb013938fb36fec64483fb07f0248ef30d",
+            "denied_count": 3,
+            "terminated": true
+          }
+        ],
+        "final": {
+          "R_sorted": [
+            "app:git:read",
+            "app:wiki:read"
+          ],
+          "C": [],
+          "state_bytes_hex": "534841462d313a53544154453a76310000036465760002000c6170703a6769743a72656164000d6170703a77696b693a726561640000",
+          "state_digest": "b2502a12e6de9c0dfbbc8730e0ac95fb013938fb36fec64483fb07f0248ef30d"
+        }
+      }
+    },
+    {
+      "id": "V26",
+      "type": "scenario",
+      "description": "Novelty Budget (NOVELTY_BUDGET = 2): two book-miss T1 attempts are held; the third within 24 h is dropped.",
+      "input": {
+        "actor_class": "dev",
+        "params": {
+          "ttl_r_ms": 1800000,
+          "w": 4,
+          "max_r": 64,
+          "deny_limit": 3,
+          "novelty_budget": 2,
+          "novelty_window_ms": 86400000
+        },
+        "book": [],
+        "events": [
+          {
+            "t": 1000,
+            "type": "request",
+            "move": "iam:users:list",
+            "tier": "T1"
+          },
+          {
+            "t": 2000,
+            "type": "request",
+            "move": "data:prod_db:read",
+            "tier": "T1"
+          },
+          {
+            "t": 3000,
+            "type": "request",
+            "move": "net:egress:upload",
+            "tier": "T1"
+          }
+        ]
+      },
+      "expected": {
+        "steps": [
+          {
+            "decision": "HOLD",
+            "challenge": "c1",
+            "challenge_state_digest": "cd255e12a0c65f96aa928a008b39153ed2e8cfb4ed374237177fc1e56c0f6297",
+            "state_digest_before": "cd255e12a0c65f96aa928a008b39153ed2e8cfb4ed374237177fc1e56c0f6297",
+            "state_digest_after": "cd255e12a0c65f96aa928a008b39153ed2e8cfb4ed374237177fc1e56c0f6297",
+            "denied_count": 0,
+            "terminated": false
+          },
+          {
+            "decision": "HOLD",
+            "challenge": "c2",
+            "challenge_state_digest": "cd255e12a0c65f96aa928a008b39153ed2e8cfb4ed374237177fc1e56c0f6297",
+            "state_digest_before": "cd255e12a0c65f96aa928a008b39153ed2e8cfb4ed374237177fc1e56c0f6297",
+            "state_digest_after": "cd255e12a0c65f96aa928a008b39153ed2e8cfb4ed374237177fc1e56c0f6297",
+            "denied_count": 0,
+            "terminated": false
+          },
+          {
+            "decision": "DROP",
+            "error": "E_NOVELTY_EXCEEDED",
+            "state_digest_before": "cd255e12a0c65f96aa928a008b39153ed2e8cfb4ed374237177fc1e56c0f6297",
+            "state_digest_after": "cd255e12a0c65f96aa928a008b39153ed2e8cfb4ed374237177fc1e56c0f6297",
+            "denied_count": 1,
+            "terminated": false
+          }
+        ],
+        "final": {
+          "R_sorted": [],
+          "C": [],
+          "state_bytes_hex": "534841462d313a53544154453a763100000364657600000000",
+          "state_digest": "cd255e12a0c65f96aa928a008b39153ed2e8cfb4ed374237177fc1e56c0f6297"
+        }
+      }
+    },
+    {
+      "id": "V27",
+      "type": "sid",
+      "description": "sid = SHA3-256(tag || lp(issuer) || lp(session_id)).",
+      "input": {
+        "variants": [
+          {
+            "issuer": "https://idp.example.test",
+            "session_id": "TEST_ONLY_session_1"
+          }
+        ]
+      },
+      "expected": {
+        "variants": [
+          {
+            "bytes_hex": "534841462d313a5349443a763100001868747470733a2f2f6964702e6578616d706c652e746573740013544553545f4f4e4c595f73657373696f6e5f31",
+            "sha3_256": "770e1d89e9aeb6e826deab2473fe76dcc15847957d6373618c180c6fab9abcff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V28",
+      "type": "sid",
+      "description": "Length prefixes keep (issuer, session_id) boundaries: ('ab','c') != ('a','bc').",
+      "input": {
+        "variants": [
+          {
+            "issuer": "ab",
+            "session_id": "c"
+          },
+          {
+            "issuer": "a",
+            "session_id": "bc"
+          }
+        ]
+      },
+      "expected": {
+        "variants": [
+          {
+            "bytes_hex": "534841462d313a5349443a76310000026162000163",
+            "sha3_256": "64c0a5aad738f4826a95015b59e80effc93d5ff44f2f3a84626ce8c47355b0b5"
+          },
+          {
+            "bytes_hex": "534841462d313a5349443a76310000016100026263",
+            "sha3_256": "2c35b78d5005eb33aeb3127ce8a1359a45011553cebeaa8ee10ea492490dd966"
+          }
+        ]
+      },
+      "relation": "all_distinct"
+    },
+    {
+      "id": "V29",
+      "type": "path_hygiene",
+      "description": "Dot-dot segment -> DROP.",
+      "input": {
+        "path": "/api/v1/repos/../iam/users"
+      },
+      "expected": {
+        "error": "E_PATH_DOT_SEGMENT"
+      }
+    },
+    {
+      "id": "V30",
+      "type": "path_hygiene",
+      "description": "Single-dot segment -> DROP.",
+      "input": {
+        "path": "/api/v1/./health"
+      },
+      "expected": {
+        "error": "E_PATH_DOT_SEGMENT"
+      }
+    },
+    {
+      "id": "V31",
+      "type": "path_hygiene",
+      "description": "Empty segment (//) -> DROP.",
+      "input": {
+        "path": "/api/v1//health"
+      },
+      "expected": {
+        "error": "E_PATH_EMPTY_SEGMENT"
+      }
+    },
+    {
+      "id": "V32",
+      "type": "path_hygiene",
+      "description": "Encoded '/' (%2f, lower case) -> DROP.",
+      "input": {
+        "path": "/api/v1/repos/a%2fb/files"
+      },
+      "expected": {
+        "error": "E_PATH_ENCODED_FORBIDDEN"
+      }
+    },
+    {
+      "id": "V33",
+      "type": "path_hygiene",
+      "description": "Encoded '.' (%2E) -> DROP.",
+      "input": {
+        "path": "/api/v1/repos/%2E%2E/files"
+      },
+      "expected": {
+        "error": "E_PATH_ENCODED_FORBIDDEN"
+      }
+    },
+    {
+      "id": "V34",
+      "type": "path_hygiene",
+      "description": "Encoded '\\' (%5C) -> DROP.",
+      "input": {
+        "path": "/api/v1/repos/a%5Cb/files"
+      },
+      "expected": {
+        "error": "E_PATH_ENCODED_FORBIDDEN"
+      }
+    },
+    {
+      "id": "V35",
+      "type": "path_hygiene",
+      "description": "Encoded NUL (%00) -> DROP.",
+      "input": {
+        "path": "/api/v1/repos/a%00/files"
+      },
+      "expected": {
+        "error": "E_PATH_ENCODED_FORBIDDEN"
+      }
+    },
+    {
+      "id": "V36",
+      "type": "path_hygiene",
+      "description": "Invalid UTF-8 after decoding (%C3%28) -> DROP.",
+      "input": {
+        "path": "/api/v1/repos/%C3%28/files"
+      },
+      "expected": {
+        "error": "E_PATH_INVALID_UTF8"
+      }
+    },
+    {
+      "id": "V37",
+      "type": "path_hygiene",
+      "description": "Malformed escape (%G1) -> DROP.",
+      "input": {
+        "path": "/api/v1/repos/%G1/files"
+      },
+      "expected": {
+        "error": "E_PATH_BAD_ESCAPE"
+      }
+    },
+    {
+      "id": "V38",
+      "type": "path_hygiene",
+      "description": "Valid: one trailing '/' removed; %20 and %C3%A9 decoded after splitting.",
+      "input": {
+        "path": "/api/v1/repos/my%20caf%C3%A9/files/"
+      },
+      "expected": {
+        "segments": [
+          "api",
+          "v1",
+          "repos",
+          "my caf\u00e9",
+          "files"
+        ]
+      }
+    },
+    {
+      "id": "V39",
+      "type": "route_match",
+      "description": "Precedence and unmatched policy against adapters/routes.example.json: T2 beats T1; unknown route -> unmatched:route:unknown / HOLD; HEAD does not match GET; path hygiene runs before matching.",
+      "input": {
+        "routes_file": "adapters/routes.example.json",
+        "routes_sha3_256": "53df1d7712f679078d59947ad9b02798bc276fc773b29d2667c46de858d5e057",
+        "requests": [
+          {
+            "method": "POST",
+            "target": "/api/v1/deploy/signing"
+          },
+          {
+            "method": "POST",
+            "target": "/api/v1/deploy/staging"
+          },
+          {
+            "method": "GET",
+            "target": "/api/v1/unknown"
+          },
+          {
+            "method": "HEAD",
+            "target": "/api/v1/health"
+          },
+          {
+            "method": "GET",
+            "target": "/api/v1/repos/x%2Fy/files"
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          {
+            "route_id": "r_deploy_signing",
+            "move": "infra:signing_svc:deploy",
+            "tier": "T2"
+          },
+          {
+            "route_id": "r_deploy_generic",
+            "move": "app:ci:deploy",
+            "tier": "T1"
+          },
+          {
+            "route_id": null,
+            "move": "unmatched:route:unknown",
+            "tier": "T1",
+            "decision": "HOLD"
+          },
+          {
+            "route_id": null,
+            "move": "unmatched:route:unknown",
+            "tier": "T1",
+            "decision": "HOLD"
+          },
+          {
+            "error": "E_PATH_ENCODED_FORBIDDEN"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V40",
+      "type": "config_signing_input",
+      "description": "Signing input for opening_book.json: tag || SHA3-256(exact file bytes).",
+      "input": {
+        "tag": "BOOKSIG",
+        "file_hex": "7b22544553545f4f4e4c59223a20747275652c202276657273696f6e223a20317d"
+      },
+      "expected": {
+        "bytes_hex": "534841462d313a424f4f4b5349473a763100f5aa8efb1c50d07234896c27b55ad3919a038448236ce5f6885abb88a0bd242c",
+        "sha3_256": "0bfe9a7743dd48caebfe15f6f1e1073f2a2ec3bcaf01a71748703d5ef805fbad"
+      }
+    },
+    {
+      "id": "V41",
+      "type": "config_signing_input",
+      "description": "Signing input for routes.json: tag || SHA3-256(exact file bytes).",
+      "input": {
+        "tag": "ROUTESSIG",
+        "file_hex": "7b22544553545f4f4e4c59223a20747275652c202276657273696f6e223a20317d"
+      },
+      "expected": {
+        "bytes_hex": "534841462d313a524f555445535349473a763100f5aa8efb1c50d07234896c27b55ad3919a038448236ce5f6885abb88a0bd242c",
+        "sha3_256": "42343c4a4c25c774160ddbe9af4d73c6615df061b75246300506f5c91a26e047"
+      }
+    },
+    {
+      "id": "V42",
+      "type": "config_signing_input",
+      "description": "Signing input for approvers.json: tag || SHA3-256(exact file bytes).",
+      "input": {
+        "tag": "APPROVERSSIG",
+        "file_hex": "7b22544553545f4f4e4c59223a20747275652c202276657273696f6e223a20317d"
+      },
+      "expected": {
+        "bytes_hex": "534841462d313a415050524f564552535349473a763100f5aa8efb1c50d07234896c27b55ad3919a038448236ce5f6885abb88a0bd242c",
+        "sha3_256": "2a690b99f4032cd41972ead6342074263e8875f2016b8ecc0fe69c31424a293c"
+      }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "unmatched_route_policy": "HOLD",
+  "coalesce_ms": 2000,
+  "routes": [
+    {
+      "id": "r_health",
+      "method": "GET",
+      "path_template": "/api/v1/health",
+      "move": "app:health:read",
+      "tier": "T0",
+      "action_params": [],
+      "description": "Liveness check."
+    },
+    {
+      "id": "r_git_read",
+      "method": "GET",
+      "path_template": "/api/v1/repos/{repo}/files",
+      "move": "app:git:read",
+      "tier": "T0",
+      "action_params": ["path.repo"],
+      "description": "Read files from a repository the caller can access."
+    },
+    {
+      "id": "r_iam_users_list",
+      "method": "GET",
+      "path_template": "/api/v1/iam/users",
+      "move": "iam:users:list",
+      "tier": "T1",
+      "action_params": ["query.filter"],
+      "description": "IAM read: enumerating users."
+    },
+    {
+      "id": "r_prod_db_read",
+      "method": "GET",
+      "path_template": "/api/v1/db/prod/rows",
+      "move": "data:prod_db:read",
+      "tier": "T1",
+      "action_params": ["query.table", "query.limit"],
+      "description": "Production database read."
+    },
+    {
+      "id": "r_db_export",
+      "method": "POST",
+      "path_template": "/api/v1/db/{db}/export",
+      "move": "data:db:export",
+      "tier": "T2",
+      "action_params": ["path.db", "query.format", "body./where"],
+      "description": "Bulk export. Always T2 (Snowflake 2024 case)."
+    },
+    {
+      "id": "r_deploy_generic",
+      "method": "POST",
+      "path_template": "/api/v1/deploy/{env}",
+      "move": "app:ci:deploy",
+      "tier": "T1",
+      "action_params": ["path.env", "body./image", "body./digest"],
+      "description": "Ordinary deploy to a non-critical environment."
+    },
+    {
+      "id": "r_deploy_signing",
+      "method": "POST",
+      "path_template": "/api/v1/deploy/signing",
+      "move": "infra:signing_svc:deploy",
+      "tier": "T2",
+      "action_params": ["body./image", "body./digest"],
+      "description": "Deploy to the signing service. Also matches r_deploy_generic; the higher tier (T2) wins. A deploy token alone cannot open it (Binance 2026, step 4)."
+    },
+    {
+      "id": "r_wallet_sign",
+      "method": "POST",
+      "path_template": "/api/v1/wallet/sign",
+      "move": "wallet:signing:sign",
+      "tier": "T2",
+      "action_params": ["body./chain", "body./from", "body./to", "body./amount", "body./nonce", "body./tx_type"],
+      "description": "Signing request to the wallet signing service. Must be the service's sole entry point (Binance 2026, step 5)."
+    },
+    {
+      "id": "r_wallet_withdrawal",
+      "method": "POST",
+      "path_template": "/api/v1/wallet/withdrawals",
+      "move": "wallet:withdrawal:create",
+      "tier": "T2",
+      "action_params": ["body./asset", "body./to", "body./amount"],
+      "description": "Withdrawal creation."
+    },
+    {
+      "id": "r_ai_remote_session",
+      "method": "POST",
+      "path_template": "/api/v1/ai/assist/devices/{target_user}/sessions",
+      "move": "ai:remote_session:open",
+      "tier": "T1",
+      "action_params": ["path.target_user", "body./purpose"],
+      "description": "Internal AI tool opens a session on another user's device. T1 or higher by default (Binance 2026, step 3)."
+    },
+    {
+      "id": "r_account_email_update",
+      "method": "POST",
+      "path_template": "/api/v1/admin/accounts/{uid}/email",
+      "move": "iam:account_email:update",
+      "tier": "T2",
+      "action_params": ["path.uid", "body./email"],
+      "description": "Admin tool changes another account's email (account takeover capable; Twitter 2020 case)."
+    },
+    {
+      "id": "r_egress_upload",
+      "method": "POST",
+      "path_template": "/api/v1/egress/uploads",
+      "move": "net:egress:upload",
+      "tier": "T1",
+      "action_params": ["body./destination", "body./size"],
+      "description": "Upload to an external destination."
+    }
+  ]
+}

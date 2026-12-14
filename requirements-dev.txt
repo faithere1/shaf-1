@@ -1,0 +1,11 @@
+# Development-only dependencies. core/ never imports these at module level;
+# core/oob.py imports cryptography / oqs lazily, and only if present.
+# Setup: python3 -m venv .venv && .venv/bin/python -m pip install -r requirements-dev.txt
+pytest==9.2.0
+
+# Signature profiles (spec §12). Without them ENFORCE refuses to start; tests skip.
+cryptography==51.0.1      # Ed25519 (Apache-2.0 OR BSD-3-Clause); pulls cffi, pycparser
+liboqs-python==0.16.0.2   # ML-DSA-65 (MIT). Needs the liboqs 0.16.0 C library, NOT pip-installable:
+#   macOS:  brew install liboqs && ln -s "$(brew --prefix liboqs)" ~/_oqs
+#   (~/_oqs is liboqs-python's default search path. core/oob.py never imports oqs unless the
+#    library is already found, so liboqs-python's automatic git+cmake build is never triggered.)

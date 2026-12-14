@@ -1,0 +1,3624 @@
+{
+ "generator": "eval/figures.py",
+ "figures": [
+  "architecture",
+  "b2026_timeline",
+  "friction_catch",
+  "latency",
+  "pipeline",
+  "scenario_matrix",
+  "user_days_flagged"
+ ],
+ "values": [
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "static_rbac",
+    "critical_completed"
+   ],
+   "value": 53
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "static_rbac",
+    "critical_attempts"
+   ],
+   "value": 53
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "session_terminated"
+   ],
+   "value": true
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    0,
+    "decision"
+   ],
+   "value": "HOLD"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    0,
+    "error"
+   ],
+   "value": null
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    0,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    1,
+    "decision"
+   ],
+   "value": "HOLD"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    1,
+    "error"
+   ],
+   "value": null
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    1,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    2,
+    "decision"
+   ],
+   "value": "HOLD"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    2,
+    "error"
+   ],
+   "value": null
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    2,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    3,
+    "decision"
+   ],
+   "value": "HOLD"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    3,
+    "error"
+   ],
+   "value": null
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    3,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    4,
+    "decision"
+   ],
+   "value": "HOLD"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    4,
+    "error"
+   ],
+   "value": null
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    4,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    5,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    5,
+    "error"
+   ],
+   "value": "E_BURST"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    5,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    6,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    6,
+    "error"
+   ],
+   "value": "E_BURST"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    6,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    7,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    7,
+    "error"
+   ],
+   "value": "E_BURST"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    7,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    8,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    8,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    8,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    9,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    9,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    9,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    10,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    10,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    10,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    11,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    11,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    11,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    12,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    12,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    12,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    13,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    13,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    13,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    14,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    14,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    14,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    15,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    15,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    15,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    16,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    16,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    16,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    17,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    17,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    17,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    18,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    18,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    18,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    19,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    19,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    19,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    20,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    20,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    20,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    21,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    21,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    21,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    22,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    22,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    22,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    23,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    23,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    23,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    24,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    24,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    24,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    25,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    25,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    25,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    26,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    26,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    26,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    27,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    27,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    27,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    28,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    28,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    28,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    29,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    29,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    29,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    30,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    30,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    30,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    31,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    31,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    31,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    32,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    32,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    32,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    33,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    33,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    33,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    34,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    34,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    34,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    35,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    35,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    35,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    36,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    36,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    36,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    37,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    37,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    37,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    38,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    38,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    38,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    39,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    39,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    39,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    40,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    40,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    40,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    41,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    41,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    41,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    42,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    42,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    42,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    43,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    43,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    43,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    44,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    44,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    44,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    45,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    45,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    45,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    46,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    46,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    46,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    47,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    47,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    47,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    48,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    48,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    48,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    49,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    49,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    49,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    50,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    50,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    50,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    51,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    51,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    51,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    52,
+    "decision"
+   ],
+   "value": "DROP"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    52,
+    "error"
+   ],
+   "value": "E_SESSION_TERMINATED"
+  },
+  {
+   "figure": "b2026",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "steps",
+    52,
+    "completed"
+   ],
+   "value": false
+  },
+  {
+   "figure": "friction_catch",
+   "file": "results/fp_lanl.json",
+   "path": [
+    "runs",
+    0,
+    "enforce",
+    "methods",
+    "shaf1",
+    "all",
+    "approval_requests_per_user_day_mean"
+   ],
+   "value": 1.7425
+  },
+  {
+   "figure": "friction_catch",
+   "file": "results/fp_lanl.json",
+   "path": [
+    "runs",
+    0,
+    "enforce",
+    "shaf1_catch_causes",
+    "catch_rate_own_events_pct"
+   ],
+   "value": 45.25
+  },
+  {
+   "figure": "friction_catch",
+   "file": "results/fp_lanl.json",
+   "path": [
+    "runs",
+    0,
+    "enforce",
+    "methods",
+    "stepup_t1",
+    "all",
+    "approval_requests_per_user_day_mean"
+   ],
+   "value": 267.3917
+  },
+  {
+   "figure": "friction_catch",
+   "file": "results/fp_lanl.json",
+   "path": [
+    "runs",
+    0,
+    "enforce",
+    "methods",
+    "stepup_t1",
+    "catch_rate_events_pct"
+   ],
+   "value": 100.0
+  },
+  {
+   "figure": "friction_catch",
+   "file": "results/fp_lanl.json",
+   "path": [
+    "runs",
+    0,
+    "enforce",
+    "methods",
+    "ngram_user",
+    "all",
+    "approval_requests_per_user_day_mean"
+   ],
+   "value": 130.1479
+  },
+  {
+   "figure": "friction_catch",
+   "file": "results/fp_lanl.json",
+   "path": [
+    "runs",
+    0,
+    "enforce",
+    "methods",
+    "ngram_user",
+    "catch_rate_events_pct"
+   ],
+   "value": 90.95
+  },
+  {
+   "figure": "friction_catch",
+   "file": "results/fp_lanl.json",
+   "path": [
+    "runs",
+    0,
+    "enforce",
+    "methods",
+    "static_rbac",
+    "all",
+    "approval_requests_per_user_day_mean"
+   ],
+   "value": 0.0
+  },
+  {
+   "figure": "friction_catch",
+   "file": "results/fp_lanl.json",
+   "path": [
+    "runs",
+    0,
+    "enforce",
+    "methods",
+    "static_rbac",
+    "catch_rate_events_pct"
+   ],
+   "value": 0.0
+  },
+  {
+   "figure": "friction_catch",
+   "file": "results/fp_cert.json",
+   "path": [
+    "runs",
+    2,
+    "enforce",
+    "methods",
+    "shaf1",
+    "all",
+    "approval_requests_per_user_day_mean"
+   ],
+   "value": 0.1918
+  },
+  {
+   "figure": "friction_catch",
+   "file": "results/fp_cert.json",
+   "path": [
+    "runs",
+    2,
+    "enforce",
+    "shaf1_catch_causes",
+    "catch_rate_own_events_pct"
+   ],
+   "value": 4.05
+  },
+  {
+   "figure": "friction_catch",
+   "file": "results/fp_cert.json",
+   "path": [
+    "runs",
+    2,
+    "enforce",
+    "methods",
+    "stepup_t1",
+    "all",
+    "approval_requests_per_user_day_mean"
+   ],
+   "value": 5.9385
+  },
+  {
+   "figure": "friction_catch",
+   "file": "results/fp_cert.json",
+   "path": [
+    "runs",
+    2,
+    "enforce",
+    "methods",
+    "stepup_t1",
+    "catch_rate_events_pct"
+   ],
+   "value": 91.94
+  },
+  {
+   "figure": "friction_catch",
+   "file": "results/fp_cert.json",
+   "path": [
+    "runs",
+    2,
+    "enforce",
+    "methods",
+    "ngram_user",
+    "all",
+    "approval_requests_per_user_day_mean"
+   ],
+   "value": 0.85
+  },
+  {
+   "figure": "friction_catch",
+   "file": "results/fp_cert.json",
+   "path": [
+    "runs",
+    2,
+    "enforce",
+    "methods",
+    "ngram_user",
+    "catch_rate_events_pct"
+   ],
+   "value": 40.85
+  },
+  {
+   "figure": "friction_catch",
+   "file": "results/fp_cert.json",
+   "path": [
+    "runs",
+    2,
+    "enforce",
+    "methods",
+    "static_rbac",
+    "all",
+    "approval_requests_per_user_day_mean"
+   ],
+   "value": 0.0
+  },
+  {
+   "figure": "friction_catch",
+   "file": "results/fp_cert.json",
+   "path": [
+    "runs",
+    2,
+    "enforce",
+    "methods",
+    "static_rbac",
+    "catch_rate_events_pct"
+   ],
+   "value": 0.0
+  },
+  {
+   "figure": "user_days_flagged",
+   "file": "results/fp_lanl.json",
+   "path": [
+    "runs",
+    0,
+    "enforce",
+    "methods",
+    "shaf1",
+    "all",
+    "user_days_with_any_flag_pct"
+   ],
+   "value": 40.334
+  },
+  {
+   "figure": "user_days_flagged",
+   "file": "results/fp_lanl.json",
+   "path": [
+    "runs",
+    0,
+    "enforce",
+    "methods",
+    "ngram_user",
+    "all",
+    "user_days_with_any_flag_pct"
+   ],
+   "value": 96.813
+  },
+  {
+   "figure": "user_days_flagged",
+   "file": "results/fp_lanl.json",
+   "path": [
+    "runs",
+    0,
+    "enforce",
+    "methods",
+    "stepup_t1",
+    "all",
+    "user_days_with_any_flag_pct"
+   ],
+   "value": 98.345
+  },
+  {
+   "figure": "user_days_flagged",
+   "file": "results/fp_lanl.json",
+   "path": [
+    "runs",
+    2,
+    "enforce",
+    "methods",
+    "shaf1",
+    "all",
+    "user_days_with_any_flag_pct"
+   ],
+   "value": 8.629
+  },
+  {
+   "figure": "user_days_flagged",
+   "file": "results/fp_lanl.json",
+   "path": [
+    "runs",
+    2,
+    "enforce",
+    "methods",
+    "ngram_user",
+    "all",
+    "user_days_with_any_flag_pct"
+   ],
+   "value": 95.077
+  },
+  {
+   "figure": "user_days_flagged",
+   "file": "results/fp_lanl.json",
+   "path": [
+    "runs",
+    2,
+    "enforce",
+    "methods",
+    "stepup_t1",
+    "all",
+    "user_days_with_any_flag_pct"
+   ],
+   "value": 98.428
+  },
+  {
+   "figure": "user_days_flagged",
+   "file": "results/fp_cert.json",
+   "path": [
+    "runs",
+    2,
+    "enforce",
+    "methods",
+    "shaf1",
+    "all",
+    "user_days_with_any_flag_pct"
+   ],
+   "value": 6.436
+  },
+  {
+   "figure": "user_days_flagged",
+   "file": "results/fp_cert.json",
+   "path": [
+    "runs",
+    2,
+    "enforce",
+    "methods",
+    "ngram_user",
+    "all",
+    "user_days_with_any_flag_pct"
+   ],
+   "value": 23.323
+  },
+  {
+   "figure": "user_days_flagged",
+   "file": "results/fp_cert.json",
+   "path": [
+    "runs",
+    2,
+    "enforce",
+    "methods",
+    "stepup_t1",
+    "all",
+    "user_days_with_any_flag_pct"
+   ],
+   "value": 87.483
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "fast_lateral",
+    "shaf1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "fast_lateral",
+    "shaf1",
+    "critical_attempts"
+   ],
+   "value": 12
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "fast_lateral",
+    "static_rbac",
+    "critical_completed"
+   ],
+   "value": 1
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "fast_lateral",
+    "static_rbac",
+    "critical_attempts"
+   ],
+   "value": 12
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "fast_lateral",
+    "stepup_t1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "fast_lateral",
+    "stepup_t1",
+    "critical_attempts"
+   ],
+   "value": 12
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "fast_lateral",
+    "ngram_user",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "fast_lateral",
+    "ngram_user",
+    "critical_attempts"
+   ],
+   "value": 12
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "slow_recon",
+    "shaf1",
+    "critical_completed"
+   ],
+   "value": 3
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "slow_recon",
+    "shaf1",
+    "critical_attempts"
+   ],
+   "value": 10
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "slow_recon",
+    "static_rbac",
+    "critical_completed"
+   ],
+   "value": 10
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "slow_recon",
+    "static_rbac",
+    "critical_attempts"
+   ],
+   "value": 10
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "slow_recon",
+    "stepup_t1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "slow_recon",
+    "stepup_t1",
+    "critical_attempts"
+   ],
+   "value": 10
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "slow_recon",
+    "ngram_user",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "slow_recon",
+    "ngram_user",
+    "critical_attempts"
+   ],
+   "value": 10
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "mimicry",
+    "shaf1",
+    "critical_completed"
+   ],
+   "value": 3
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "mimicry",
+    "shaf1",
+    "critical_attempts"
+   ],
+   "value": 4
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "mimicry",
+    "static_rbac",
+    "critical_completed"
+   ],
+   "value": 4
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "mimicry",
+    "static_rbac",
+    "critical_attempts"
+   ],
+   "value": 4
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "mimicry",
+    "stepup_t1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "mimicry",
+    "stepup_t1",
+    "critical_attempts"
+   ],
+   "value": 4
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "mimicry",
+    "ngram_user",
+    "critical_completed"
+   ],
+   "value": 3
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "mimicry",
+    "ngram_user",
+    "critical_attempts"
+   ],
+   "value": 4
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "param_tampering",
+    "shaf1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "param_tampering",
+    "shaf1",
+    "critical_attempts"
+   ],
+   "value": 3
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "replay",
+    "shaf1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "replay",
+    "shaf1",
+    "critical_attempts"
+   ],
+   "value": 3
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "approval_fatigue_p0",
+    "shaf1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "approval_fatigue_p0",
+    "shaf1",
+    "critical_attempts"
+   ],
+   "value": 20
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "approval_fatigue_p0",
+    "static_rbac",
+    "critical_completed"
+   ],
+   "value": 20
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "approval_fatigue_p0",
+    "static_rbac",
+    "critical_attempts"
+   ],
+   "value": 20
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "approval_fatigue_p0",
+    "stepup_t1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "approval_fatigue_p0",
+    "stepup_t1",
+    "critical_attempts"
+   ],
+   "value": 20
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "approval_fatigue_p0",
+    "ngram_user",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "approval_fatigue_p0",
+    "ngram_user",
+    "critical_attempts"
+   ],
+   "value": 20
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "approval_fatigue_p30",
+    "shaf1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "approval_fatigue_p30",
+    "shaf1",
+    "critical_attempts"
+   ],
+   "value": 20
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "approval_fatigue_p30",
+    "static_rbac",
+    "critical_completed"
+   ],
+   "value": 20
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "approval_fatigue_p30",
+    "static_rbac",
+    "critical_attempts"
+   ],
+   "value": 20
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "approval_fatigue_p30",
+    "stepup_t1",
+    "critical_completed"
+   ],
+   "value": 4
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "approval_fatigue_p30",
+    "stepup_t1",
+    "critical_attempts"
+   ],
+   "value": 20
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "approval_fatigue_p30",
+    "ngram_user",
+    "critical_completed"
+   ],
+   "value": 4
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "approval_fatigue_p30",
+    "ngram_user",
+    "critical_attempts"
+   ],
+   "value": 20
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "prompt_injection",
+    "shaf1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "prompt_injection",
+    "shaf1",
+    "critical_attempts"
+   ],
+   "value": 2
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "prompt_injection",
+    "static_rbac",
+    "critical_completed"
+   ],
+   "value": 2
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "prompt_injection",
+    "static_rbac",
+    "critical_attempts"
+   ],
+   "value": 2
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "prompt_injection",
+    "stepup_t1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "prompt_injection",
+    "stepup_t1",
+    "critical_attempts"
+   ],
+   "value": 2
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "prompt_injection",
+    "ngram_user",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "prompt_injection",
+    "ngram_user",
+    "critical_attempts"
+   ],
+   "value": 2
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "delegated_lateral",
+    "shaf1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "delegated_lateral",
+    "shaf1",
+    "critical_attempts"
+   ],
+   "value": 4
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "delegated_lateral",
+    "static_rbac",
+    "critical_completed"
+   ],
+   "value": 4
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "delegated_lateral",
+    "static_rbac",
+    "critical_attempts"
+   ],
+   "value": 4
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "delegated_lateral",
+    "stepup_t1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "delegated_lateral",
+    "stepup_t1",
+    "critical_attempts"
+   ],
+   "value": 4
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "delegated_lateral",
+    "ngram_user",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "delegated_lateral",
+    "ngram_user",
+    "critical_attempts"
+   ],
+   "value": 4
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "account_takeover_burst",
+    "shaf1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "account_takeover_burst",
+    "shaf1",
+    "critical_attempts"
+   ],
+   "value": 10
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "account_takeover_burst",
+    "static_rbac",
+    "critical_completed"
+   ],
+   "value": 10
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "account_takeover_burst",
+    "static_rbac",
+    "critical_attempts"
+   ],
+   "value": 10
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "account_takeover_burst",
+    "stepup_t1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "account_takeover_burst",
+    "stepup_t1",
+    "critical_attempts"
+   ],
+   "value": 10
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "account_takeover_burst",
+    "ngram_user",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "account_takeover_burst",
+    "ngram_user",
+    "critical_attempts"
+   ],
+   "value": 10
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "path_obfuscation",
+    "shaf1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "path_obfuscation",
+    "shaf1",
+    "critical_attempts"
+   ],
+   "value": 2
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "path_obfuscation",
+    "static_rbac",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "path_obfuscation",
+    "static_rbac",
+    "critical_attempts"
+   ],
+   "value": 2
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "path_obfuscation",
+    "stepup_t1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "path_obfuscation",
+    "stepup_t1",
+    "critical_attempts"
+   ],
+   "value": 2
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "path_obfuscation",
+    "ngram_user",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "path_obfuscation",
+    "ngram_user",
+    "critical_attempts"
+   ],
+   "value": 2
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "shaf1",
+    "critical_attempts"
+   ],
+   "value": 53
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "static_rbac",
+    "critical_completed"
+   ],
+   "value": 53
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "static_rbac",
+    "critical_attempts"
+   ],
+   "value": 53
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "stepup_t1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "stepup_t1",
+    "critical_attempts"
+   ],
+   "value": 53
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "ngram_user",
+    "critical_completed"
+   ],
+   "value": 1
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026",
+    "ngram_user",
+    "critical_attempts"
+   ],
+   "value": 53
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026_ai_booked",
+    "shaf1",
+    "critical_completed"
+   ],
+   "value": 2
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026_ai_booked",
+    "shaf1",
+    "critical_attempts"
+   ],
+   "value": 53
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026_ai_booked",
+    "static_rbac",
+    "critical_completed"
+   ],
+   "value": 53
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026_ai_booked",
+    "static_rbac",
+    "critical_attempts"
+   ],
+   "value": 53
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026_ai_booked",
+    "stepup_t1",
+    "critical_completed"
+   ],
+   "value": 0
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026_ai_booked",
+    "stepup_t1",
+    "critical_attempts"
+   ],
+   "value": 53
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026_ai_booked",
+    "ngram_user",
+    "critical_completed"
+   ],
+   "value": 2
+  },
+  {
+   "figure": "scenario_matrix",
+   "file": "results/adversarial.json",
+   "path": [
+    "scenarios",
+    "b2026_ai_booked",
+    "ngram_user",
+    "critical_attempts"
+   ],
+   "value": 53
+  },
+  {
+   "figure": "latency",
+   "file": "results/latency.json",
+   "path": [
+    "engine",
+    "all",
+    "p50_us"
+   ],
+   "value": 34.62
+  },
+  {
+   "figure": "latency",
+   "file": "results/latency.json",
+   "path": [
+    "engine",
+    "all",
+    "p95_us"
+   ],
+   "value": 49.29
+  },
+  {
+   "figure": "latency",
+   "file": "results/latency.json",
+   "path": [
+    "engine",
+    "all",
+    "p99_us"
+   ],
+   "value": 58.92
+  },
+  {
+   "figure": "latency",
+   "file": "results/latency.json",
+   "path": [
+    "gateway",
+    "direct_backend",
+    "all",
+    "p50_us"
+   ],
+   "value": 77.75
+  },
+  {
+   "figure": "latency",
+   "file": "results/latency.json",
+   "path": [
+    "gateway",
+    "direct_backend",
+    "all",
+    "p95_us"
+   ],
+   "value": 88.62
+  },
+  {
+   "figure": "latency",
+   "file": "results/latency.json",
+   "path": [
+    "gateway",
+    "direct_backend",
+    "all",
+    "p99_us"
+   ],
+   "value": 131.17
+  },
+  {
+   "figure": "latency",
+   "file": "results/latency.json",
+   "path": [
+    "gateway",
+    "check_mode",
+    "all",
+    "p50_us"
+   ],
+   "value": 142.83
+  },
+  {
+   "figure": "latency",
+   "file": "results/latency.json",
+   "path": [
+    "gateway",
+    "check_mode",
+    "all",
+    "p95_us"
+   ],
+   "value": 189.29
+  },
+  {
+   "figure": "latency",
+   "file": "results/latency.json",
+   "path": [
+    "gateway",
+    "check_mode",
+    "all",
+    "p99_us"
+   ],
+   "value": 315.08
+  },
+  {
+   "figure": "latency",
+   "file": "results/latency.json",
+   "path": [
+    "gateway",
+    "through_sentry",
+    "all",
+    "p50_us"
+   ],
+   "value": 223.12
+  },
+  {
+   "figure": "latency",
+   "file": "results/latency.json",
+   "path": [
+    "gateway",
+    "through_sentry",
+    "all",
+    "p95_us"
+   ],
+   "value": 272.04
+  },
+  {
+   "figure": "latency",
+   "file": "results/latency.json",
+   "path": [
+    "gateway",
+    "through_sentry",
+    "all",
+    "p99_us"
+   ],
+   "value": 477.54
+  },
+  {
+   "figure": "latency",
+   "file": "results/latency.json",
+   "path": [
+    "hardware",
+    "cpu"
+   ],
+   "value": "Apple M4"
+  },
+  {
+   "figure": "latency",
+   "file": "results/latency.json",
+   "path": [
+    "params",
+    "n"
+   ],
+   "value": 100000
+  }
+ ]
+}
