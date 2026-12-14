@@ -2,6 +2,7 @@
 
 **Problem.** Login checks ask whether the identity at the door is valid. Once an employee's laptop or session is taken over, the attacker *is* that employee and can run critical operations (payments, signing, admin changes) in seconds.
 **Approach.** SHAF-1 is a deterministic gate after login, in front of critical HTTP/API services: routine work passes, critical or unusual operations wait for a second person who approves *that exact operation*, and a burst of critical attempts closes the session.
+
 **Status.** Early-stage research prototype and concept study (v0.1.0-draft). No production use, no bank pilot.
 
 ![Where SHAF-1 sits](paper/figures/architecture.svg)
