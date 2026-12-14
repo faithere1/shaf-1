@@ -4,6 +4,7 @@
 **Approach.** SHAF-1 is a deterministic gate after login, in front of critical HTTP/API services: routine work passes, critical or unusual operations wait for a second person who approves *that exact operation*, and a burst of critical attempts closes the session.
 
 **Status.** Early-stage research prototype and concept study (v0.1.0-draft). No production use, no bank pilot.
+**Pre-print.** [`paper/SHAF-1.pdf`](paper/SHAF-1.pdf), Zenodo [doi:10.5281/zenodo.25177490](https://doi.org/10.5281/zenodo.25177490) (CC BY 4.0).
 
 ![Where SHAF-1 sits](paper/figures/architecture.svg)
 
@@ -91,6 +92,10 @@ python3 -I tools/verify_vectors_independent.py    # independent vector check
 python3 -I eval/paper_tables.py --check           # tables match results/*.json
 python3 -I paper/build_paper.py --check           # pre-print HTML is current
 ```
+
+## Citation
+
+Cingil, M. F. *SHAF-1: Securing Critical Actions After Login.* Article pre-print, v0.1.0-draft, December 2026. Zenodo. https://doi.org/10.5281/zenodo.25177490
 
 ## License
 

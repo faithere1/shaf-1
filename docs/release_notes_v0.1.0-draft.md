@@ -11,7 +11,7 @@ An early-stage research prototype and concept study: a deterministic post-authen
 - `core/` — reference engine (Python 3.12, standard library only).
 - `adapters/` — HTTP sentry (reverse proxy and nginx `auth_request` check mode), out-of-band approver console (ML-DSA-65 / Ed25519), demo.
 - `eval/`, `results/` — latency, 13-scenario adversarial testbed, LANL and CERT r4.2 replays with three baselines; every number in `results/*.json`.
-- `paper/SHAF-1.pdf`, `paper/shaf1_position_paper.md`, `paper/figures/` — article pre-print, its source and figures generated from the results (`paper/build_paper.py`).
+- `paper/SHAF-1.pdf`, `paper/shaf1_position_paper.md`, `paper/figures/` — article pre-print, its source and figures generated from the results (`paper/build_paper.py`); Zenodo doi:10.5281/zenodo.25177490.
 - `docs/future_work.md` — open work after v0.1.
 
 ## Checksums
